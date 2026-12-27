@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مبایعه‌نامه‌ساز</title>
+<meta name="claude:search" content="ابزار نوشتن پیش‌نویس مبایعه‌نامه و قولنامه برای ملک. با پر کردن فرم، متن قرارداد همزمان ساخته می‌شود و می‌توان آن را کپی کرد یا در اندازهٔ A4 و A3 به صورت PDF و Word دانلود کرد.">
+<style>
+:root{color-scheme:light;--bg:#f4f5f8;--card:#fff;--ink:#111827;--mute:#6b7280;--line:#e5e7eb;--field:#f6f7f9;--seal:#007aff;--on:#fff}
+html.dark{color-scheme:dark;--bg:#0b0c0f;--card:#17181d;--ink:#f3f4f6;--mute:#9ca3af;--line:#2b2d35;--field:#22242b}
+*{box-sizing:border-box}
+:root{padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,-apple-system,Tahoma,sans-serif;line-height:1.8}
+#top{position:sticky;top:0;z-index:4;background:var(--card);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0}
+.row1{display:flex;align-items:center;gap:12px;max-width:1120px;margin:auto}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--seal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+h1{font-size:1.05rem;margin:0;line-height:1.5}.row1 small{color:var(--mute)}
+#gear{margin:0 auto 0 0;width:40px;height:40px;padding:0;border-radius:12px;background:var(--field);color:var(--ink);font-size:20px}
+.row2{max-width:1120px;margin:auto;display:flex;align-items:center;gap:10px;font-size:.75rem;color:var(--mute);padding:8px 0}
+progress{flex:1;height:6px;accent-color:var(--seal)}
+nav{display:flex;gap:4px;background:var(--field);border-radius:12px;padding:4px;margin-bottom:10px}
+nav button{margin:0;padding:6px;background:none;color:var(--mute)}
+nav button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0002}
+main{max-width:1120px;margin:auto;padding:16px 14px 110px;display:grid;gap:20px;align-items:start}
+@media(min-width:860px){nav{display:none}main{grid-template-columns:1fr 1fr}#paper{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow:auto}}
+@media(max-width:859px){body:not(.pv) #paper,body.pv #f{display:none}}
+form{min-width:0}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 12px;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:12px;box-shadow:0 2px 10px #0000000a;min-width:0}
+legend{float:right;width:100%;grid-column:1/-1;padding:0;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-inline-start:4px solid var(--seal);padding-inline-start:10px}
+legend::after{content:'⌃';color:var(--mute)}
+.closed legend::after{content:'⌄'}
+.closed>:not(legend){display:none}
+label{display:block;font-size:.8rem;color:var(--mute);min-width:0}
+label:has(>select):has(>input),label:has(>textarea),.chips{grid-column:1/-1}
+input,select,textarea,button{font:inherit;width:100%;border-radius:12px;color:var(--ink)}
+input,select,textarea{font-size:var(--fs,16px);padding:var(--pad,10px) 12px;background:var(--field);border:1px solid var(--bd,transparent);min-width:0;margin-top:2px}
+label>select+input,label>select{margin-bottom:6px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--seal);box-shadow:0 0 0 3px #007aff22}
+button{border:0;background:var(--seal);color:#fff;font-weight:700;padding:11px;margin-top:8px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+small{color:var(--seal)}
+html.one fieldset{grid-template-columns:1fr}
+.party{border-radius:22px;padding:8px;margin-bottom:12px}
+.party.s{background:#ffe2e2}.party.b{background:#def5de}
+html.dark .party.s{background:#4a2222}html.dark .party.b{background:#1f3f26}
+.party button{background:var(--card);color:var(--ink);margin:0 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{width:auto;margin:0;padding:5px 12px;border-radius:20px;background:var(--field);color:var(--seal);font-weight:400}
+.chips button[aria-pressed=true]{background:var(--seal);color:#fff}
+#copy{background:var(--card);color:var(--seal);border:1px solid var(--line)}
+#paper{background:#fff;color:#111;padding:24px;border:4px double #111;border-radius:6px;box-shadow:0 14px 40px #0000001f;min-width:0}
+#lh{text-align:center;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:14px}
+#lh b{display:block;font-size:1.25rem}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.1;font-size:.9rem}
+#sig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;white-space:pre-line;margin-top:18px;border-top:1px solid #111;padding:10px 0 50px;font-size:.8rem}
+#fab,#wipe{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:auto;margin:0;padding:13px 22px;border-radius:30px;z-index:5;box-shadow:0 8px 24px #0003}
+#fab{left:16px}#wipe{right:16px;background:var(--card);color:#e0342b;border:1px solid var(--line)}
+#undo{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));right:16px;left:16px;max-width:360px;background:#1c1c1e;color:#fff;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;z-index:6}
+#undo[hidden]{display:none}
+#undo button{width:auto;margin:0;padding:6px 14px}
+dialog{width:min(420px,94vw);max-height:85vh;border:0;border-radius:22px;padding:18px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0006;backdrop-filter:blur(3px)}
+#ed .row{background:var(--field);border-radius:12px;padding:8px;margin-bottom:8px}
+#ed .bar{display:flex;gap:6px}
+.off{display:none!important}
+#steps{display:flex;gap:6px;overflow-x:auto;max-width:1120px;margin:auto;padding:0 0 10px;scrollbar-width:none}
+#steps button{width:auto;flex:none;margin:0;padding:5px 14px;border-radius:20px;background:var(--field);color:var(--mute);font-size:.85rem}
+#steps button[aria-current=step]{background:var(--seal);color:#fff}
+body.pv #steps{display:none}
+.pager{display:flex;gap:10px;margin-bottom:8px}
+.pager button:first-child{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.pager button:disabled{opacity:.35}
+#top{box-shadow:0 4px 18px #0000000d}
+.logo{background:linear-gradient(135deg,var(--seal),#5856d6)}
+.row1,.row2{display:none}
+#top{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+#tools{display:flex;gap:10px;justify-content:center;margin-bottom:8px}
+#tools button{position:static;width:46px;height:46px;margin:0;padding:0;border-radius:15px;display:grid;place-items:center;background:var(--field);color:var(--ink);box-shadow:none;border:0}
+#tools #fab{background:var(--seal);color:#fff}
+@property --a{syntax:'<angle>';inherits:false;initial-value:360deg}
+#tools #wipe.wait{border:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(#ff3b30 var(--a),var(--line) 0) border-box;animation:ring 3s linear forwards}
+@keyframes ring{to{--a:0deg}}
+nav{margin-bottom:6px}main{padding:10px 8px 20px}fieldset{padding:10px;gap:8px;margin-bottom:8px}
+#lh{display:grid;grid-template-columns:1fr 1fr 1fr;white-space:pre-line;font-size:.68rem;align-items:center;gap:4px}
+#paper{padding:10px}
+#sig{padding-bottom:30px}
+label:has(input[placeholder^="خیابان"]){grid-column:1/-1}
+.day{padding:6px 0!important;margin:0!important;background:var(--field)!important;color:var(--ink)!important}
+.day.hol{color:#e0342b!important}.day.now{outline:2px solid var(--seal)}
+#thumbs{display:flex;flex-wrap:wrap;gap:6px}#thumbs button{width:72px;padding:2px;margin:0}#thumbs img{width:100%;display:block}
+#tools{justify-content:flex-end;direction:rtl}
+.pager{margin:0}
+.pager button{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;margin:0;padding:0;border-radius:50%;font-size:0;z-index:5;box-shadow:0 6px 20px #0003}
+.pager button::before{font-size:26px;line-height:1}
+.pager button:first-child{right:16px}.pager button:first-child::before{content:'→'}
+.pager button:last-child{left:16px}.pager button:last-child::before{content:'←'}
+main{padding-bottom:90px}
+label.ph{font-size:0}
+label.ph small{font-size:.75rem}
+.addr{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:var(--field);border:1px solid var(--bd,transparent);border-radius:14px;overflow:hidden}
+.addr:focus-within{border-color:var(--seal)}
+.addr select{margin:0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--seal)}
+.addr label{grid-column:1/-1}.addr input{margin:0;border:0;background:transparent;box-shadow:none}
+.party .addr{background:var(--field)}
+.ocr{display:flex;gap:8px;align-items:center;justify-content:center}
+.party .ocr{background:var(--field);color:var(--seal)}
+#lh .mid b{display:block;line-height:1.7}#lh .mid b:nth-child(1){font-size:.95rem}#lh .mid b:nth-child(2){font-size:1.35rem}#lh .mid b:nth-child(3){font-size:1.1rem}
+#lh{grid-template-columns:1fr 1.5fr 1fr}
+</style>
+</head>
+<body>
+<header id="top"><div class="row1"><span class="logo">م</span><div><h1>مبایعه‌نامه‌ساز</h1><small>مشاور املاک دهکده</small></div><button type="button" id="gear" aria-label="تنظیمات">⚙</button></div>
+<div class="row2"><progress id="pg" max="1" value="0" aria-label="پیشرفت تکمیل"></progress><span id="pgt"></span></div>
+<nav><button type="button" id="tf" aria-pressed="true">فرم</button><button type="button" id="tp" aria-pressed="false">پیش‌نمایش</button></nav></header>
+<main>
+<form id="f" onsubmit="return false">
+<fieldset class="closed"><legend>سربرگ مشاور املاک</legend><label>نام دفتر<input data-k="a_name"></label><label>تلفن<input data-k="a_tel"></label><label>شماره پروانه<input data-k="a_lic"></label><label>شماره واحد صنفی<input data-k="a_unit"></label><label>نشانی دفتر<input data-k="a_addr"></label></fieldset>
+<div id="fields"></div>
+<button type="button" id="copy">کپی متن قرارداد</button>
+
+</form>
+<div id="paper"><header id="lh"></header><article id="out"></article><div id="sig"></div></div>
+</main>
+<dialog id="prefs"><b>ظاهر برنامه</b>
+<label>حالت<select data-p="mode"><option value="light">روشن</option><option value="dark">تیره</option></select></label>
+<label>رنگ اصلی<select data-p="accent"><option value="#007aff">آبی</option><option value="#1d7a55">سبز</option><option value="#8944ab">بنفش</option><option value="#c25e00">نارنجی</option></select></label>
+<b>فیلدهای ورودی</b>
+<label>اندازهٔ نوشته<select data-p="size"><option value="16px">معمولی</option><option value="19px">بزرگ</option><option value="22px">خیلی بزرگ</option></select></label>
+<label>ارتفاع فیلد<select data-p="pad"><option value="10px">معمولی</option><option value="6px">فشرده</option><option value="15px">بلند</option></select></label>
+<label>چیدمان<select data-p="cols"><option value="auto">خودکار</option><option value="one">تک‌ستونه</option></select></label>
+<label>کادر دور فیلد<select data-p="border"><option value="transparent">بدون کادر</option><option value="#8e8e93">کادردار</option></select></label>
+<button type="button" id="pclose">بستن</button></dialog>
+<button type="button" id="wipe">پاک کردن</button>
+<div id="undo" hidden role="status">فرم پاک شد <button type="button" id="back">بازگردانی</button></div>
+<button type="button" id="fab">چاپ و دانلود</button>
+<dialog id="sheet"><label>اندازهٔ کاغذ<select id="size"><option value="a4">A4</option><option value="a3">A3</option></select></label>
+<label>نوع فایل<select id="ftype"><option value="pdf">PDF</option><option value="docx">Word</option></select></label>
+<label>فونت سند<select data-p="font"><option value="Vazirmatn">وزیرمتن</option><option value="Tahoma">تاهوما</option><option value="'Noto Naskh Arabic'">نسخ</option></select></label>
+<label>اندازهٔ متن PDF<select data-p="osize"><option value="">خودکار</option><option value="3">ریز</option><option value="3.6">متوسط</option><option value="4.2">درشت</option></select></label>
+<button type="button" id="save">دانلود</button><button type="button" id="print">پرینت</button><button type="button" id="blank">فرم خام (Word قابل ویرایش)</button><div id="copyat"></div>
+<label>اسکن مدارک و چک‌ها<input type="file" id="scan" accept="image/*" multiple></label><div id="thumbs"></div><button type="button" id="scanpdf">PDF مدارک</button>
+<button type="button" id="shut">بستن</button>
+<p id="msg" aria-live="polite"></p></dialog>
+<script>
+let TPL=`مبایعه‌نامه
+
+ماده ۱ ـ طرفین قرارداد
+۱-۱ فروشنده / فروشندگان: آقای / خانم [نام فروشنده] فرزند [نام پدر فروشنده] به شماره شناسنامه [شناسنامه فروشنده] صادره از [محل صدور فروشنده] کد ملی [کد ملی فروشنده] متولد [تولد فروشنده] ساکن [نشانی فروشنده] تلفن [تلفن فروشنده]
+۲-۱ خریدار / خریداران: آقای / خانم [نام خریدار] فرزند [نام پدر خریدار] به شماره شناسنامه [شناسنامه خریدار] صادره از [محل صدور خریدار] کد ملی [کد ملی خریدار] متولد [تولد خریدار] ساکن [نشانی خریدار] تلفن [تلفن خریدار]
+
+ماده ۲ ـ موضوع و مشخصات مورد معامله
+عبارت است از انتقال [تعداد دانگ] دانگ یک [نوع ملک] دارای پلاک ثبتی شماره [شماره پلاک] فرعی از [اصلی] واقع در بخش [بخش] حوزه ثبتی [حوزه ثبتی] به مساحت [مساحت به متر مربع] متر مربع به انضمام پارکینگ [پارکینگ] و انباری دارای حق اشتراک آب / برق اختصاصی / اشتراکی / شوفاژ / روشن / غیر روشن / کولر / تلفن دایر / غیر دایر به شماره [شماره تلفن ملک] به نشانی [نشانی ملک]
+
+ماده ۳ ـ ثمن مورد معامله
+۳-۱ ـ ثمن مورد معامله به طور مقطوع مبلغ [ثمن به ریال] ریال به حروف [ثمن به حروف] ریال تعیین گردید.
+۳-۲ ـ همزمان با این توافق مبلغ [پرداخت اول به ریال] ریال معادل [پرداخت اول به تومان] تومان نقداً / چک [شماره چک] شعبه [شعبه] به فروشنده پرداخت گردید. باقی‌مانده ثمن [باقی‌مانده به ریال] ریال در زمان تنظیم سند در دفترخانه اسناد رسمی پرداخت خواهد شد.
+
+ماده ۴ ـ شرایط مربوط به تنظیم سند
+۴-۱ ـ طرفین متعهد شدند در تاریخ [تاریخ تنظیم سند] در دفتر اسناد رسمی شماره [شماره دفترخانه] حاضر شوند و فروشنده متعهد گردید سند را به نام خریدار یا هر کس که خریدار معرفی نماید انتقال دهد. در ضمن اجرای تعهد به تنظیم سند از طرف فروشنده به نام انتقال‌گیرنده بعدی موکل به احراز انتقال از طریق ارائه است.
+در صورت عدم حضور هر یک از طرفین در دفتر اسناد رسمی برای تنظیم سند، گواهی سردفتر مثبت تخلف نامبرده می‌باشد.
+
+ماده ۵ ـ شرایط تسلیم مورد معامله
+۵-۱ ـ فروشنده موظف است مورد معامله را در تاریخ [تاریخ تحویل] با تمام توابع و ملحقات و منضمات آن تسلیم خریدار کند و هرگونه موانع در استیفا و بهره‌برداری کامل از مورد معامله برطرف کند و مشاور املاک در این مورد مسئولیتی ندارد.
+۵-۲ ـ در صورتی که معلوم گردد مورد معامله به جهت قوه قاهره قابلیت انتقال نداشته باشد و این عامل به زمان انعقاد مبایعه‌نامه باشد عقد باطل است و فروشنده موظف است ثمن دریافتی را بازگرداند.
+۵-۳ ـ در صورتی که معلوم گردد مورد معامله به علت غیر عامل از قوه قاهره مانند رهن، مصادره، عملیات اجرایی، دادگستری و یا اجرای اسناد رسمی، مستحق‌للغیر و یا انتقال به غیر خریدار بوده و فروشنده موظف است علاوه بر استرداد ثمن معامله، خسارت وارده را به خریدار بپردازد.
+۵-۴ ـ کلیه هزینه‌های ناشی از تسلیم مورد معامله بر عهده فروشنده است مگر اینکه به صورت دیگری توافق شده باشد.
+
+ماده ۶ ـ آثار قرارداد
+۶-۱ ـ هرگونه قرار فروشنده به عنوان و دلیل به غیر از خریدار مانع منعی کند در صورت تخلف و انتقال به غیر خریدار حق خواهد داشت درخواست فسخ قرارداد را نموده و با اقامه دعوی ابطال را به طرفیت فروشنده و منتقل‌الیه الزام کند. در صورتی که الزام ممکن نباشد خریدار حق فسخ معامله را دارد و فروشنده موظف است کلیه هزینه‌هایی که خریدار متقبل شده بپردازد. معادل [خسارت تخلف به ریال] ریال به عنوان خسارت تخلف از عدم انجام تعهد به وی پرداخت نماید.
+۶-۲ ـ فروشنده متعهد است حداکثر تا زمان مقرر برای تنظیم سند رسمی کلیه مجوزها و مدارک لازم از مراجع مختلف در خصوص مورد معامله از قبیل مفاصاحساب مالیاتی و شهرداری و غیره را اخذ نماید.
+۶-۳ ـ فروشنده مکلف است کلیه بدهی‌های احتمالی در خصوص توابع، اعیان، مستحدثات و امکانات موجود را حداکثر تا زمان تنظیم سند رسمی تسویه نماید.
+۶-۴ ـ هزینه‌های نقل و انتقال اعم از دارایی، شهرداری به عهده فروشنده است و هزینه‌های حق‌الثبت و حق‌التحریر بر عهده [پرداخت‌کننده حق‌الثبت] می‌باشد.
+۶-۵ ـ قیمت توافق‌شده برای معامله در بند ۳ ماده ۱ به هیچ عنوان و به جهت نوسان قیمت مورد معامله قابل تغییر نیست و از این حیث حق و ادعایی برای فروشنده یا خریدار متصور نیست.
+۶-۶ ـ کلیه خیارات از جمله خیار غبن به استثنای خیار تدلیس با اقرار طرفین اسقاط گردید.
+۶-۷ ـ در صورتی که عدم اجرای تعهد از جانب فروشنده باشد وی مکلف است به ازای هر روز تأخیر مبلغ [تأخیر روزانه فروشنده به ریال] ریال به عنوان خسارت تأخیر اجرا تعهد به طرف مقابل پرداخت نماید و در صورتی که خریدار ممتنع باشد وی مکلف است به ازای هر روز تأخیر مبلغ [تأخیر روزانه خریدار به ریال] ریال به عنوان خسارت تأخیر اجرا تعهد در وجه طرف مقابل پرداخت نماید. خسارت مذکور علاوه بر انجام تعهد اصلی بوده و به آن قابل جمع است.
+
+ماده ۷
+مورد معامله به رؤیت طرفین رسیده است و از نوع کاربری و عمر بنا و کیفیت آن اطلاع دارند. خریدار با آگاهی کامل از مورد معامله اقدام به خرید نموده است.
+
+ماده ۸
+حق‌الزحمه مشاور املاک طبق تعرفه کمیسیون نظارت، به تناسب مورد معامله، بر عهده {fee} است که همزمان با امضای این قرارداد به وسیله چک فی‌مابین شماره [شماره چک حق‌الزحمه] پرداخت شد. دریافت حق‌الزحمه تأثیری در میزان حق‌الزحمه نخواهد داشت.
+
+ماده ۹
+این قرارداد در تاریخ [تاریخ قرارداد] در دفتر مشاور املاک [نام دفتر] به نشانی [نشانی دفتر] تنظیم و امضا و مبادله گردید. مشاور املاک موظف است ضمن ممهور نمودن نسخ قرارداد به مهر مخصوص مشاور، نسخ را به خریدار و فروشنده تسلیم نماید و هر نسخه دارای اعتبار یکسان است که با تنظیم سند رسمی از درجه اعتبار ساقط است.
+
+ماده ۱۰
+موارد حقوقی مفاد این قرارداد مطابق با مقررات جاری است و تأیید می‌شود.
+
+حدود اربعه
+شمالاً به طول [طول شمال] متر متصل است به [مجاور شمال]
+جنوباً به طول [طول جنوب] متر متصل است به [مجاور جنوب]
+شرقاً به طول [طول شرق] متر متصل است به [مجاور شرق]
+غرباً به طول [طول غرب] متر متصل است به [مجاور غرب]
+
+توضیحات
+[توضیحات]
+
+امضاها
+نام و نام خانوادگی فروشنده / فروشندگان: [امضاکننده فروشنده]
+امضا و اثر انگشت:
+
+نام و نام خانوادگی خریدار / خریداران: [امضاکننده خریدار]
+امضا و اثر انگشت:
+
+نام و نام خانوادگی شهود: [نام شهود]
+امضا و اثر انگشت:`;
+const TPL0=TPL;
+const marks=t=>t.match(/\[.+?\]/g)||[];
+function problem(t){const all=marks(t),lost=marks(TPL0).find(m=>all.filter(x=>x===m).length!==1);
+if(lost)return'جای خالی '+lost+' باید دقیقاً یک بار در متن باشد.';
+for(const p of ['۱-۱','۲-۱']){const line=s=>s.split('\n').find(l=>l.startsWith(p));if(!line(t)||marks(line(t)).join()!==marks(line(TPL0)).join())return'جاهای خالی سطر '+p+' را جابه‌جا یا کم و زیاد نکنید.'}
+for(const w of ['ماده ۱ ','ماده ۴ ','\nامضاها','{fee}'])if(!t.includes(w))return'عبارت «'+w.trim()+'» نباید حذف شود.';
+for(const w of ['فروشنده','خریدار'])if(!new RegExp('نام و نام خانوادگی '+w+'[^\\n]*\\nامضا و اثر انگشت:').test(t))return'سطرهای امضای '+w+' را تغییر ندهید.';
+return''}
+try{const x=localStorage.getItem('mtpl');if(x&&!problem(x))TPL=x}catch(e){}
+let d={};try{d=JSON.parse(localStorage.getItem('m'))||{}}catch(e){}
+d={a_name:'مشاور املاک دهکده',a_addr:'گیلان ـ تالش ـ اسالم ـ جاده توریستی اسالم به خلخال',...d};
+const $=id=>document.getElementById(id);
+const set=(t,a)=>`<fieldset><legend>${t}</legend>${a.map(([k,l])=>`<label>${l}<input data-k="${k}"></label>`).join('')}</fieldset>`;
+const PL=m=>TPL.split('\n').find(l=>l.startsWith(m));
+const PT={s:['۱-۱','فروشنده'],b:['۲-۱','خریدار']};
+const labels=t=>[...PL(PT[t][0]).matchAll(/\[(.+?)\]/g)].map(m=>m[1]);
+const base=t=>(TPL.slice(0,TPL.indexOf(PL(PT[t][0]))).match(/\[.+?\]/g)||[]).length;
+function partyBox(t){const who=PT[t][1],ls=labels(t),n=d['n'+t]||0;
+let h=set(who,ls.map((l,j)=>['h'+(base(t)+j),l]));
+for(let i=1;i<=n;i++)h+=set(`${who} ${fa(i+1)}`,ls.map((l,j)=>[`x${t}${i}_${j}`,l]));
+return `<div class="party ${t}">${h}<button type="button" data-add="${t}">+ افزودن ${who}</button>${n?`<button type="button" data-del="${t}">حذف آخرین ${who}</button>`:''}</div>`}
+const extras=(t,f)=>Array.from({length:d['n'+t]||0},(_,i)=>f(labels(t).map((l,j)=>(d[`x${t}${i+1}_${j}`]||'').trim()||'–'),i));
+function chequeBox(){const n=d.nc||0;let h='';
+for(let i=1;i<=n;i++)h+=set('چک '+fa(i),[[`c${i}_id`,'شماره صیادی چک'],[`c${i}_date`,'تاریخ چک'],[`c${i}_amt`,'مبلغ چک به ریال']]);
+return `<div class="party">${h}<button type="button" data-chq="1">+ افزودن چک</button>${n?'<button type="button" data-chq="-1">حذف آخرین چک</button>':''}</div>`}
+const cheques=()=>Array.from({length:d.nc||0},(_,i)=>{const g=k=>(d[`c${i+1}_${k}`]||'').trim()||'–';return `• چک ${fa(i+1)}: شماره صیادی ${g('id')}، تاریخ ${g('date')}، مبلغ ${g('amt')} ریال`});
+function sigs(){const who=(t,l)=>[(d[K(l)]||'').trim()||(d['h'+base(t)]||'').trim(),...extras(t,v=>v[0])].filter(x=>x&&x!=='–');
+const S='امضا و اثر انگشت';
+return[['فروشنده',[...who('s','امضاکننده فروشنده'),S,' ','شهود: '+((d[K('نام شهود')]||'').trim()||'–'),S]],['خریدار',[...who('b','امضاکننده خریدار'),S]],['مشاور املاک',[d.a_name||'',S]]]}
+function drawSig(){$('sig').replaceChildren(...sigs().map(([t,n])=>{const e=document.createElement('div');e.textContent=[t,...n].join('\n');return e}))}
+function build(){
+let n=0;
+$('fields').innerHTML=TPL.split(/\n(?=ماده|حدود|توضیحات|امضاها)/).map(q=>{const f=[...q.matchAll(/\[(.+?)\]/g)].map(m=>['h'+n++,m[1]]);let h0=q.startsWith('ماده ۳ ')?chequeBox():'';let h=q.startsWith('ماده ۱ ')?partyBox('s')+partyBox('b'):f.length?set(q.split('\n')[0],f):'';if(q.includes('{fee}'))h+='<fieldset><legend>حق‌الزحمه مشاور</legend><label>پرداخت‌کننده<select data-k="fee"><option>خریدار و فروشنده</option><option>خریدار</option><option>فروشنده</option></select></label></fieldset>';return h+h0}).join('');
+document.querySelectorAll('[data-k]').forEach(i=>i.value=d[i.dataset.k]||(i.dataset.k==='fee'?'خریدار و فروشنده':''));
+render()}
+const v=k=>(d[k]||'').trim()||'…………';
+const num=k=>{const s=(d[k]||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[,٬\s]/g,'');return /^\d+$/.test(s)?Number(s):null};
+const money=k=>num(k)===null?v(k):num(k).toLocaleString('fa-IR');
+function head(){
+const i=(TPL.match(/\[.+?\]/g)||[]).indexOf('[تاریخ قرارداد]');
+const today=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const t=(l,v)=>v?l+v:'';
+return{name:d.a_name||'',right:[d.a_addr,t('تلفن: ',d.a_tel)].filter(Boolean),left:['تاریخ: '+(d['h'+i]||today),t('شماره پروانه: ',d.a_lic),t('واحد صنفی: ',d.a_unit)].filter(Boolean)}}
+function drawHead(){const h=head(),col=a=>{const e=document.createElement('div');e.textContent=a.join('\n');return e};
+const mid=document.createElement('div');mid.className='mid';['بسم‌الله الرحمن الرحیم','مبایعه‌نامه',h.name.replace(/^مشاور /,'')].forEach(t=>mid.append(Object.assign(document.createElement('b'),{textContent:t})));
+$('lh').replaceChildren(col(h.right),mid,col(h.left))}
+function render(){drawHead();let n=0,T=TPL;
+for(const t of ['s','b']){const line=PL(PT[t][0]),who=PT[t][1];
+T=T.replace(line,[line,...extras(t,v=>{let j=0;return '• '+line.replace(/^\S+ /,'').replace(/\[.+?\]/g,()=>'⟦'+v[j++]+'⟧')})].join('\n'));
+const sig=T.match(new RegExp('نام و نام خانوادگی '+who+'[^\n]*\nامضا و اثر انگشت:'))[0];
+T=T.replace(sig,[sig,...extras(t,v=>`نام و نام خانوادگی ${who}: ⟦${v[0]}⟧\nامضا و اثر انگشت:`)].join('\n\n'))}
+$('out').textContent=T.replace('{fee}',d.fee||'خریدار و فروشنده').replace(/\[.+?\]/g,()=>(d['h'+n++]||'').trim()||'–').replace(/[⟦⟧]/g,'');
+let o=$('out').textContent;const sg=o.indexOf('\nامضاها');
+if(sg>0)o=o.slice(0,sg).trimEnd();
+if(d.nc)o=o.replace('\n\nماده ۴ ',`\n${cheques().join('\n')}\n\nماده ۴ `);
+$('out').textContent=o.replace(/^مبایعه‌نامه\n+/,'');drawSig()}
+function save(){try{localStorage.setItem('m',JSON.stringify(d))}catch(e){}}
+$('f').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){d[k]=e.target.value;save()}render()});
+$('copy').onclick=()=>navigator.clipboard.writeText([...head().right,...head().left,'بسم‌الله الرحمن الرحیم','مبایعه‌نامه','──────────',$('out').textContent,...sigs().map(([t,n])=>[t,...n].join('\n'))].join('\n')).then(()=>$('msg').textContent='متن کپی شد.',()=>$('msg').textContent='کپی نشد؛ متن را دستی انتخاب کنید.');
+let snap=null,timer;
+const svg=q=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${q}"/></svg>`;
+const TRASH=svg('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'),UNDO=svg('M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3');
+const endUndo=()=>{clearTimeout(timer);snap=null;$('wipe').classList.remove('wait');$('wipe').innerHTML=TRASH;$('wipe').setAttribute('aria-label','پاک کردن')};
+$('wipe').onclick=()=>{if(snap){d=snap;endUndo();save();build();return}
+snap={...d};d=Object.fromEntries(Object.entries(d).filter(([k])=>k.startsWith('a_')||k==='v'||k==='cl'));applyDefaults();save();build();
+$('wipe').innerHTML=UNDO;$('wipe').classList.add('wait');$('wipe').setAttribute('aria-label','بازگردانی');timer=setTimeout(endUndo,3000)};
+const tools=document.createElement('div');tools.id='tools';tools.append($('fab'),$('wipe'),$('gear'));$('top').prepend(tools);
+$('fab').innerHTML=svg('M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z');$('fab').setAttribute('aria-label','چاپ و دانلود');$('gear').innerHTML=svg('M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0M16 4v4M8 10v4M18 16v4');endUndo();
+const CITY=`آذربایجان شرقی:تبریز،مراغه،مرند،میانه،اهر
+آذربایجان غربی:ارومیه،خوی،مهاباد،بوکان،میاندوآب
+اردبیل:اردبیل،پارس‌آباد،مشگین‌شهر،خلخال
+اصفهان:اصفهان،کاشان،خمینی‌شهر،نجف‌آباد،شاهین‌شهر،شهرضا
+البرز:کرج،فردیس،نظرآباد،هشتگرد
+ایلام:ایلام،دهلران،ایوان،مهران
+بوشهر:بوشهر،برازجان،گناوه،کنگان،عسلویه
+تهران:تهران،اسلامشهر،شهریار،ورامین،ری،شمیرانات،پردیس،دماوند،قدس،ملارد،پاکدشت
+چهارمحال و بختیاری:شهرکرد،بروجن،فارسان،لردگان
+خراسان جنوبی:بیرجند،قائن،طبس،فردوس
+خراسان رضوی:مشهد،نیشابور،سبزوار،تربت حیدریه،قوچان،کاشمر
+خراسان شمالی:بجنورد،شیروان،اسفراین
+خوزستان:اهواز،دزفول،آبادان،خرمشهر،بندر ماهشهر،اندیمشک،بهبهان
+زنجان:زنجان،ابهر،خرمدره،قیدار
+سمنان:سمنان،شاهرود،دامغان،گرمسار
+سیستان و بلوچستان:زاهدان،چابهار،ایرانشهر،زابل،سراوان
+فارس:شیراز،مرودشت،جهرم،فسا،کازرون،لار،داراب
+قزوین:قزوین،تاکستان،آبیک،الوند
+قم:قم
+کردستان:سنندج،سقز،مریوان،بانه،قروه
+کرمان:کرمان،سیرجان،رفسنجان،جیرفت،بم
+کرمانشاه:کرمانشاه،اسلام‌آباد غرب،سنقر،کنگاور،پاوه
+کهگیلویه و بویراحمد:یاسوج،دوگنبدان،دهدشت
+گلستان:گرگان،گنبد کاووس،علی‌آباد کتول،بندر ترکمن،آق‌قلا
+گیلان:رشت،تالش،اسالم،بندر انزلی،لاهیجان،لنگرود،آستارا،رضوانشهر،ماسال،صومعه‌سرا،فومن،رودسر،آستانه اشرفیه
+لرستان:خرم‌آباد،بروجرد،دورود،الیگودرز،کوهدشت
+مازندران:ساری،بابل،آمل،قائم‌شهر،چالوس،نوشهر،رامسر،تنکابن،بابلسر،نور
+مرکزی:اراک،ساوه،خمین،محلات،دلیجان
+هرمزگان:بندرعباس،کیش،قشم،میناب،بندر لنگه
+همدان:همدان،ملایر،نهاوند،تویسرکان
+یزد:یزد،میبد،اردکان،بافق`.split('\n').map(r=>r.split(':'));
+const MN='فروردین،اردیبهشت،خرداد،تیر،مرداد،شهریور،مهر،آبان,آذر،دی،بهمن،اسفند'.split(/[،,]/);
+const fa=n=>n.toLocaleString('fa-IR',{useGrouping:false});
+const jf=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
+const jal=g=>{const o={};jf.formatToParts(g).forEach(p=>o[p.type]=parseInt(p.value));return o};
+const first=(y,m)=>{const g=new Date(y+621,2,21,12);g.setDate(g.getDate()+(m<8?(m-1)*31:(m-1)*30+6));for(let i=0;i<9;i++){const j=jal(g),diff=(y-j.year)*365+(m-j.month)*30+(1-j.day);if(!diff)break;g.setDate(g.getDate()+Math.sign(diff))}return g};
+const put=(i,val)=>{i.value=val;i.dispatchEvent(new Event('input',{bubbles:true}))};
+const dg=document.createElement('dialog');dg.style.cssText='width:min(340px,95vw);background:var(--card);color:var(--ink);border:2px solid var(--seal);border-radius:10px;padding:10px';document.body.append(dg);
+const HOL=['1/1','1/2','1/3','1/4','1/12','1/13','3/14','3/15','11/22','12/29'];
+function cal(inp,y,m){
+const g=first(y,m),lead=(g.getDay()+1)%7,len=Math.round((first(m<12?y:y+1,m%12+1)-g)/864e5),t=jal(new Date());
+const opt=(v,l,s)=>`<option value="${v}"${v===s?' selected':''}>${l}</option>`;
+let years='';for(let a=1420;a>=1300;a--)years+=opt(a,fa(a),y);
+dg.innerHTML=`<div style="display:flex;gap:6px"><select>${MN.map((n,i)=>opt(i+1,fa(i+1)+' - '+n,m)).join('')}</select><select>${years}</select></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin-top:8px">${[...'شیدسچپج'].map(c=>`<b>${c}</b>`).join('')}${'<span></span>'.repeat(lead)}${Array.from({length:len},(_,i)=>`<button type="button" data-d="${i+1}" class="day${(lead+i)%7===6||HOL.includes(m+'/'+(i+1))?' hol':''}${t.year===y&&t.month===m&&t.day===i+1?' now':''}">${fa(i+1)}</button>`).join('')}</div><button type="button" id="today">امروز</button><button type="button" id="cclr">پاک کردن تاریخ</button><button type="button" id="x">بستن</button>`;
+const [ms,ys]=dg.querySelectorAll('select');ms.onchange=ys.onchange=()=>cal(inp,+ys.value,+ms.value);
+const pick=(y,m,d)=>{const z=n=>fa(n).padStart(2,'۰');put(inp,`${fa(y)}/${z(m)}/${z(d)}`);dg.close()};
+dg.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>pick(y,m,+b.dataset.d));
+dg.querySelector('#today').onclick=()=>pick(t.year,t.month,t.day);
+dg.querySelector('#cclr').onclick=()=>{put(inp,'');dg.close()};
+dg.querySelector('#x').onclick=()=>dg.close();
+if(!dg.open)dg.showModal()}
+function enhance(){document.querySelectorAll('#fields input[data-k]').forEach(i=>{
+const l=i.parentElement,name=l.textContent.trim();
+if(/^(تاریخ (?!و )|تولد)/.test(name)){i.readOnly=true;i.placeholder='برای انتخاب بزنید';i.onclick=()=>{const t=jal(new Date());cal(i,name.startsWith('تولد')?1360:t.year,t.month)}}
+else if(name.startsWith('نشانی')){const p=document.createElement('select'),c=document.createElement('select');p.setAttribute('aria-label','استان');c.setAttribute('aria-label','شهرستان');
+p.add(new Option('انتخاب استان',''));CITY.forEach(([n])=>p.add(new Option(n)));
+const cities=()=>{c.length=0;c.add(new Option('انتخاب شهرستان',''));(CITY.find(r=>r[0]===p.value)?.[1].split('،')||[]).forEach(n=>c.add(new Option(n)))};cities();
+const set=()=>{const rest=i.value.replace(/^استان [^،]+،( شهرستان [^،]+،)? ?/,'');put(i,(p.value?`استان ${p.value}، `:'')+(c.value?`شهرستان ${c.value}، `:'')+rest)};
+const pm=i.value.match(/^استان ([^،]+)،/),cm=i.value.match(/شهرستان ([^،]+)،/);if(pm){p.value=pm[1];cities();if(cm)c.value=cm[1]}
+p.onchange=()=>{cities();set()};c.onchange=set;i.placeholder='خیابان، کوچه، پلاک';l.before(p,c)}})}
+enhance();new MutationObserver(enhance).observe($('fields'),{childList:true});
+function K(l){return 'h'+TPL.match(/\[.+?\]/g).indexOf('['+l+']')}
+const next=str=>{const [y,m,day]=str.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).split('/').map(Number),g=first(y,m);g.setDate(g.getDate()+day);const j=jal(g),z=n=>fa(n).padStart(2,'۰');return `${fa(j.year)}/${z(j.month)}/${z(j.day)}`};
+function applyDefaults(){
+if(!d.v){Object.assign(d,{v:1,a_name:'مشاور املاک دهکده',a_tel:'۰۹۰۳۵۶۶۵۸۸۸',a_addr:'گیلان، تالش، اسالم، ده کیلومتری جاده اسالم به خلخال',a_lic:'۱۳۵۵۱۷۱۱',a_unit:'۱۴۰۴۰۷۱۱۹۱'})}
+const def=(l,val)=>{const k=K(l);if(!d[k]||d[k]===d['auto'+k])d[k]=d['auto'+k]=val};
+['نشانی فروشنده','نشانی خریدار','نشانی ملک'].forEach(l=>def(l,'استان گیلان، شهرستان تالش، '));
+def('محل صدور فروشنده','تالش');def('محل صدور خریدار','تالش');
+def('تعداد دانگ','۶');def('نوع ملک','قطعه زمین');def('حوزه ثبتی','تالش');
+def('نام دفتر',d.a_name.replace(/^مشاور املاک /,''));def('نشانی دفتر',d.a_addr);
+['تأخیر روزانه فروشنده به ریال','تأخیر روزانه خریدار به ریال'].forEach(l=>def(l,'۱۰٬۰۰۰٬۰۰۰'));
+const j=jal(new Date()),z=n=>fa(n).padStart(2,'۰');
+def('تاریخ قرارداد',`${fa(j.year)}/${z(j.month)}/${z(j.day)}`);
+def('تاریخ تحویل',next(d[K('تاریخ قرارداد')]))}
+$('f').addEventListener('click',e=>{const q=+e.target.dataset.chq;
+if(q){if(q<0)['id','date','amt'].forEach(k=>delete d[`c${d.nc}_${k}`]);d.nc=(d.nc||0)+q;save();build();return}
+const a=e.target.dataset.add,r=e.target.dataset.del,t=a||r;if(!t)return;
+const ls=labels(t);if(a){const i=d['n'+t]=(d['n'+t]||0)+1;ls.forEach((l,j)=>{if(l.startsWith('محل صدور'))d[`x${t}${i}_${j}`]='تالش';if(l.startsWith('نشانی'))d[`x${t}${i}_${j}`]='استان گیلان، شهرستان تالش، '})}
+else{const i=d['n'+t];ls.forEach((l,j)=>delete d[`x${t}${i}_${j}`]);d['n'+t]=i-1}save();build()});
+$('f').addEventListener('input',e=>{if(e.target.dataset.k===K('تاریخ قرارداد')){const k=K('تاریخ تحویل');if(d[k]===d['auto'+k]){d[k]=d['auto'+k]=next(e.target.value);const i=document.querySelector(`[data-k="${k}"]`);i.value=d[k];save();render()}}});
+const toFa=t=>t.replace(/[0-9٠-٩]/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c.charCodeAt(0)&15]);
+const digits=t=>toFa(t||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/\D/g,'');
+const commas=t=>toFa(digits(t).replace(/\B(?=(\d{3})+(?!\d))/g,'٬'));
+function words(num){
+const a=['','یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه','ده','یازده','دوازده','سیزده','چهارده','پانزده','شانزده','هفده','هجده','نوزده'],b=['','','بیست','سی','چهل','پنجاه','شصت','هفتاد','هشتاد','نود'],c=['','صد','دویست','سیصد','چهارصد','پانصد','ششصد','هفتصد','هشتصد','نهصد'];
+if(!num)return'';if(num>=1e15)return'';
+const out=[];['تریلیون','میلیارد','میلیون','هزار',''].forEach((u,i)=>{const x=Math.floor(num/1000**(4-i))%1000;if(!x)return;const r=x%100,p=[c[Math.floor(x/100)],...(r<20?[a[r]]:[b[Math.floor(r/10)],a[r%10]])].filter(Boolean).join(' و ');out.push(p+(u?' '+u:''))});
+return out.join(' و ')}
+const field=l=>document.querySelector(`[data-k="${K(l)}"]`);
+const setF=(l,val)=>{const i=field(l);d[K(l)]=val;if(i){i.value=val;hint(i)}};
+function hint(i){if(i.hint){const w=words(Number(digits(i.value)));i.hint.textContent=w?w+' '+i.unit:''}}
+function moneyFields(){document.querySelectorAll('#fields input[data-k]').forEach(i=>{const m=i.parentElement.textContent.trim().match(/به (ریال|تومان)$/);if(!m||i.hint)return;i.unit=m[1];i.inputMode='numeric';i.hint=document.createElement('small');i.parentElement.append(i.hint);i.value=commas(i.value);d[i.dataset.k]=i.value;hint(i)})}
+document.addEventListener('input',e=>{const i=e.target;if(!i.dataset||!i.dataset.k||i.tagName!=='INPUT')return;
+if(i.hint){i.value=commas(i.value);hint(i);const n=Number(digits(i.value));
+if(i.dataset.k===K('ثمن به ریال'))setF('ثمن به حروف',words(n));
+if(i.dataset.k===K('پرداخت اول به ریال'))setF('پرداخت اول به تومان',commas(String(Math.floor(n/10)||'')))}
+else{const pos=i.selectionStart;i.value=toFa(i.value);if(pos!==null)i.setSelectionRange(pos,pos)}},true);
+Object.keys(d).forEach(k=>{if(k!=='v'&&k!=='serial'&&typeof d[k]==='string')d[k]=toFa(d[k])});
+applyDefaults();build();moneyFields();new MutationObserver(moneyFields).observe($('fields'),{childList:true});
+const CL0=[['آگاهی و برابری ثمن','طرفین با علم و آگاهی کامل از شرایط معامله، ارزش مبیع و میزان ثمن را متناسب و مورد قبول یکدیگر دانسته و با رضایت اقدام به انجام معامله نمودند.'],
+['رؤیت و مشخصات','خریدار با حضور در محل، مورد معامله را رؤیت نموده و از حدود اربعه، موقعیت جغرافیایی، وضعیت ظاهری و شرایط محیطی آن اطلاع کامل حاصل کرده است.'],
+['وضعیت حقوقی','خریدار با آگاهی از وضعیت ثبتی و حقوقی ملک، نوع مالکیت (مشاع، شش‌دانگ یا قولنامه‌ای)، نوع سند (رسمی یا عادی)، مجوزهای ساخت‌وساز و محدودیت‌های قانونی احتمالی اقدام به خرید نموده است.'],
+['امکانات و دسترسی','خریدار از وضعیت راه دسترسی، معابر، انشعابات آب، برق، گاز، تلفن، نوع بهره‌برداری و امکانات موجود ملک اطلاع کامل دارد.'],
+['رضایت و اراده','این قرارداد با علم، اراده، رضایت و سلامت عقل طرفین و بدون هیچ‌گونه اجبار، اکراه یا فریب تنظیم گردیده و طرفین مفاد آن را پذیرفته‌اند.'],
+['عدم وصول چک','چنانچه هر یک از چک‌های صادره بابت ثمن معامله در سررسید مقرر به هر علت، از جمله عدم موجودی، کسر موجودی، نقص یا عدم تطابق امضا، عدم ثبت در سامانه صیاد یا سایر علل بانکی، اعم از صدور یا عدم صدور گواهی عدم پرداخت، وصول نگردد، فروشنده حق فسخ قرارداد را ظرف یک ماه از تاریخ سررسید چک خواهد داشت.'],
+['وجه التزام','در صورت تحقق شرایط فسخ ناشی از عدم وصول چک، خریدار متعهد به پرداخت مبلغی معادل ۲۰ درصد کل ثمن معامله به‌عنوان وجه التزام بوده و فروشنده مجاز به کسر آن از وجوه دریافتی و استرداد مابقی به خریدار می‌باشد. حق فسخ و مطالبه وجه التزام قابل جمع است.'],
+['تأخیر در پرداخت','چنانچه خریدار در پرداخت هر یک از اقساط یا مبالغ ثمن معامله تأخیر نماید و تمدید مهلت به‌صورت کتبی مورد توافق طرفین قرار نگرفته باشد، فروشنده حق فسخ قرارداد و مطالبه خسارات قراردادی را خواهد داشت.'],
+['اعتبار قرارداد','این قرارداد برای طرفین لازم‌الاجرا بوده و در حدود قوانین و مقررات، نزد مراجع قضایی و ثبتی معتبر و قابل استناد می‌باشد.']];
+let CL=d.cl||CL0;
+const ed=document.createElement('dialog');ed.id='ed';document.body.append(ed);
+function editor(){let list=CL.map(([t,b],o)=>({t,b,o}));
+const el=(tag,props)=>Object.assign(document.createElement(tag),props);
+const btn=(text,fn)=>el('button',{type:'button',textContent:text,onclick:fn});
+const draw=()=>{ed.replaceChildren(...list.map((c,i)=>{const row=el('div',{className:'row'}),bar=el('div',{className:'bar'});
+const move=n=>{if(n<0||n>=list.length)return;[list[i],list[n]]=[list[n],list[i]];draw()};
+bar.append(btn('▲',()=>move(i-1)),btn('▼',()=>move(i+1)),btn('حذف',()=>{list.splice(i,1);draw()}));
+row.append(el('input',{value:c.t,placeholder:'کلیدواژه',oninput:e=>c.t=e.target.value}),el('textarea',{value:c.b,rows:3,placeholder:'متن',oninput:e=>c.b=e.target.value}),bar);return row}),
+btn('+ کلیدواژهٔ جدید',()=>{list.push({t:'',b:''});draw()}),
+btn('ذخیره',()=>{const key=K('توضیحات');let text=d[key]||'';const used=new Set();
+CL.forEach(([,b],o)=>{if(text.includes(b)){used.add(o);text=text.replace(b,'')}});
+list=list.filter(c=>c.t.trim()&&c.b.trim());CL=d.cl=list.map(c=>[c.t.trim(),c.b.trim()]);
+d[key]=[text,...list.filter(c=>used.has(c.o)).map(c=>c.b.trim())].join(' ').replace(/\s+/g,' ').trim();save();ed.close();build()}),
+btn('انصراف',()=>ed.close()))};
+draw();ed.showModal()}
+function clauses(){const i=document.querySelector(`#fields input[data-k="${K('توضیحات')}"]`);if(!i)return;
+const ta=document.createElement('textarea'),box=document.createElement('div');ta.dataset.k=i.dataset.k;ta.rows=8;ta.value=(d[i.dataset.k]||'').replace(/\n+/g,' ');d[i.dataset.k]=ta.value;box.className='chips';
+const mark=()=>[...box.children].slice(0,CL.length).forEach((b,n)=>b.setAttribute('aria-pressed',ta.value.includes(CL[n][1])));
+CL.forEach(([t,body])=>{const b=document.createElement('button'),full=body;b.type='button';b.textContent=t;
+b.onclick=()=>{put(ta,ta.value.includes(full)?ta.value.replace(full,'').replace(/\s{2,}/g,' ').trim():(ta.value.trim()?ta.value.trim()+' ':'')+full);mark()};box.append(b)});
+const eb=document.createElement('button');eb.type='button';eb.textContent='✎ ویرایش و ترتیب';eb.onclick=editor;box.append(eb);
+ta.oninput=mark;const clean=CL.reduce((v,[t,body])=>v.replace(`${t}: ${body}`,body),ta.value);if(clean!==ta.value){ta.value=clean;d[ta.dataset.k]=clean;save();render()}i.parentElement.style.gridColumn='1/-1';i.replaceWith(ta);ta.parentElement.before(box);box.style.gridColumn='1/-1';mark()}
+clauses();new MutationObserver(clauses).observe($('fields'),{childList:true});
+let pref={};try{pref=JSON.parse(localStorage.getItem('mset'))||{}}catch(e){}
+function applyPrefs(){const r=document.documentElement;r.classList.toggle('dark',pref.mode==='dark');r.classList.toggle('one',pref.cols==='one');
+[['--seal','accent'],['--fs','size'],['--pad','pad'],['--bd','border']].forEach(([v,k])=>{if(pref[k])r.style.setProperty(v,pref[k])})}
+document.querySelectorAll('[data-p]').forEach(e=>{if(pref[e.dataset.p])e.value=pref[e.dataset.p];e.onchange=()=>{pref[e.dataset.p]=e.value;try{localStorage.setItem('mset',JSON.stringify(pref))}catch(x){}applyPrefs()}});
+$('gear').onclick=()=>$('prefs').showModal();$('pclose').onclick=()=>$('prefs').close();applyPrefs();
+function progress(){const a=[...document.querySelectorAll('#fields [data-k]')],n=a.filter(e=>e.value.trim()).length;$('pg').value=a.length?n/a.length:0;$('pgt').textContent=`${fa(n)} از ${fa(a.length)} فیلد`}
+$('f').addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('legend');if(l)l.parentElement.classList.toggle('closed')});
+document.addEventListener('input',progress);
+new MutationObserver(()=>setTimeout(progress)).observe($('fields'),{childList:true});setTimeout(progress);
+const tab=v=>{document.body.classList.toggle('pv',v);$('tp').setAttribute('aria-pressed',v);$('tf').setAttribute('aria-pressed',!v);scrollTo(0,0)};
+$('tf').onclick=()=>tab(false);$('tp').onclick=()=>tab(true);
+const STEPS=['فروشنده','خریدار','ملک','قیمت و چک','سند و تحویل','توضیحات','دفتر املاک'];
+let cur=0;
+const agency=document.querySelector('#f > fieldset');
+agency.classList.remove('closed');
+const mk=(tag,text,fn)=>{const e=document.createElement(tag);e.textContent=text;if(fn){e.type='button';e.onclick=fn}return e};
+const bar=mk('div',''),pager=mk('div','');bar.id='steps';pager.className='pager';$('top').append(bar);
+const chips=STEPS.map((t,i)=>mk('button',fa(i+1)+'. '+t,()=>go(i)));bar.append(...chips);
+const prev=mk('button','مرحلهٔ قبل',()=>go(cur-1)),nxt=mk('button','',()=>{if(cur<STEPS.length-1)go(cur+1);else{tab(true)}});
+pager.append(prev,nxt);prev.setAttribute('aria-label','مرحلهٔ قبل');nxt.setAttribute('aria-label','مرحلهٔ بعد');$('copy').before(pager);
+function stepOf(e){if(e===agency)return 6;if(e.classList.contains('party'))return e.classList.contains('s')?0:e.classList.contains('b')?1:3;
+const t=e.querySelector('legend').textContent;return /^(ماده ۲|حدود)/.test(t)?2:t.startsWith('ماده ۳')?3:/^ماده [۴۵۶]/.test(t)?4:5}
+function showStep(){[agency,...$('fields').children].forEach(e=>e.classList.toggle('off',stepOf(e)!==cur));
+chips.forEach((c,i)=>c.setAttribute('aria-current',i===cur?'step':'false'));prev.disabled=!cur;nxt.textContent=cur<STEPS.length-1?'مرحلهٔ بعد':'دیدن پیش‌نمایش';
+$('fields').querySelectorAll('input[data-k]').forEach(i=>{if(/(کد ملی|تلفن|شناسنامه|صیادی)/.test(i.parentElement.textContent))i.inputMode='numeric';i.enterKeyHint='next'})}
+function go(i){cur=i;showStep();chips[i].scrollIntoView({inline:'center',block:'nearest'});scrollTo(0,0)}
+new MutationObserver(showStep).observe($('fields'),{childList:true});showStep();
+let scans=[];
+const thumbs=()=>$('thumbs').replaceChildren(...scans.map((c,i)=>{const b=document.createElement('button'),m=new Image();b.type='button';b.title='حذف';m.src=c.toDataURL('image/jpeg',.5);b.append(m);b.onclick=()=>{scans.splice(i,1);thumbs()};return b}));
+$('scan').onchange=async e=>{for(const f of e.target.files){const m=await createImageBitmap(f),k=Math.min(1,1600/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);scans.push(c)}e.target.value='';thumbs()};
+$('copyat').append($('copy'));
+function setTpl(t){const old=marks(TPL),vals={};old.forEach((m,i)=>{vals[m]=[d['h'+i],d['autoh'+i]];delete d['h'+i];delete d['autoh'+i]});
+TPL=t;marks(TPL).forEach((m,i)=>{const v=vals[m];if(v){if(v[0]!==undefined)d['h'+i]=v[0];if(v[1]!==undefined)d['autoh'+i]=v[1]}});
+try{if(t===TPL0)localStorage.removeItem('mtpl');else localStorage.setItem('mtpl',t)}catch(e){}
+save();build()}
+const te=document.createElement('dialog');te.id='te';document.body.append(te);
+function editTpl(){const el=(tag,p)=>Object.assign(document.createElement(tag),p);
+const area=el('textarea',{value:TPL,rows:16}),note=el('small',{textContent:'عبارت‌های داخل [ ] جای خالی فرم‌اند؛ آن‌ها را نگه دارید.'});
+const btn=(t,fn)=>el('button',{type:'button',textContent:t,onclick:fn});
+te.replaceChildren(note,area,btn('ذخیره',()=>{const err=problem(area.value);if(err){note.textContent=err;return}setTpl(area.value);te.close()}),btn('بازگشت به متن اصلی',()=>{area.value=TPL0;note.textContent='متن اصلی آمد؛ «ذخیره» را بزنید.'}),btn('انصراف',()=>te.close()));
+te.showModal()}
+const tb=document.createElement('button');tb.type='button';tb.id='tplbtn';tb.textContent='ویرایش متن قرارداد';tb.onclick=()=>{$('prefs').close();editTpl()};$('pclose').before(tb);
+(async()=>{
+const ai=window.claude&&await window.claude.use('sample');
+if(!ai||!(await ai.limits()).images)return;
+const pick=Object.assign(document.createElement('input'),{type:'file',accept:'image/*'});let target;
+const add=()=>['s','b'].forEach(t=>document.querySelectorAll(`.party.${t} > fieldset`).forEach((fs,i)=>{if(fs.querySelector('.ocr'))return;
+const b=Object.assign(document.createElement('button'),{type:'button',className:'ocr',textContent:'📷 خواندن از کارت ملی'}),note=document.createElement('small');note.style.gridColumn=b.style.gridColumn='1/-1';
+b.onclick=()=>{target={t,i,note};pick.value='';pick.click()};fs.querySelector('legend').after(b,note)}));
+pick.onchange=async()=>{const f=pick.files[0];if(!f)return;const {t,i,note}=target,say=m=>note.textContent=m;say('در حال خواندن کارت…');
+try{const r=await ai.json('This is a photo of an Iranian national ID card. Read only what is clearly visible. Reply with JSON only: {"name":"first and last name in Persian","father":"","nid":"10 digits","birth":"Jalali yyyy/mm/dd"}. Use "" for anything unreadable. Never guess.',{images:[f]});
+const who=PT[t][1],ls=labels(t);let n=0;
+[['name','نام '],['father','نام پدر '],['nid','کد ملی '],['birth','تولد ']].forEach(([k,l])=>{const j=ls.indexOf(l+who),v=toFa(String(r[k]||'').trim());if(j<0||!v)return;d[i?`x${t}${i}_${j}`:'h'+(base(t)+j)]=v;n++});
+if(!n){say('چیزی خوانده نشد؛ عکس واضح‌تری بگیرید.');return}
+save();build();const fs=document.querySelectorAll(`.party.${t} > fieldset`)[i];add();fs.querySelector('small').textContent='پر شد؛ حتماً با خود کارت مقایسه کنید.'}
+catch(e){say('خواندن کارت انجام نشد؛ دوباره امتحان کنید یا دستی وارد کنید.')}};
+new MutationObserver(add).observe($('fields'),{childList:true});add()})();
+function tidy(){document.querySelectorAll('#f label').forEach(l=>{const i=l.querySelector('input:not([type=file]),textarea');if(!i)return;const t=l.firstChild.textContent.trim();if(!t)return;
+if(i.placeholder.startsWith('خیابان')){const c=l.previousElementSibling,pv=c&&c.previousElementSibling;if(c&&c.tagName==='SELECT'&&pv){const box=document.createElement('div');box.className='addr';pv.before(box);box.append(pv,c,l)}}
+i.placeholder=t;i.setAttribute('aria-label',t);l.classList.add('ph')})}
+new MutationObserver(()=>setTimeout(tidy)).observe($('fields'),{childList:true});setTimeout(tidy);
+const MM={a4:[210,297],a3:[297,420]};
+async function makePdf(size){
+const [W,H]=MM[size],S=7,M=9*S,sheets=size==='a4'?2:1,cols=1,gap=10*S;
+await document.fonts.load(`${4*S}px Vazirmatn`,'ا').catch(()=>{});
+const h=head(),text=$('out').textContent.replace(/\n{2,}/g,'\n');
+const SH=52*S;
+const draw=mm=>{
+const f=`${mm*S}px ${pref.font||'Vazirmatn'},Tahoma`,lh=mm*S*1.65,pages=[];let c,x,y,top,col=0;
+const fresh=()=>{c=document.createElement('canvas');c.width=W*S;c.height=H*S;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.lineWidth=.8*S;x.strokeRect(5*S,5*S,c.width-10*S,c.height-10*S);x.lineWidth=.25*S;x.strokeRect(6.3*S,6.3*S,c.width-12.6*S,c.height-12.6*S);x.fillStyle='#000';x.direction='rtl';pages.push(c);y=top=M;col=0};
+fresh();
+const mid=(t,font,step)=>{x.font=font;x.textAlign='center';y+=step;x.fillText(t,c.width/2,y,c.width-2*M)};
+const ht=y,side=(a,px,al)=>{x.font=`${3*S}px ${pref.font||'Vazirmatn'},Tahoma`;x.textAlign=al;a.forEach((t,i)=>x.fillText(t,px,ht+(i+1)*5*S,(c.width-2*M)*.34))};
+side(h.right,c.width-M,'right');side(h.left,M,'left');
+mid('بسم‌الله الرحمن الرحیم',`bold ${4.6*S}px ${pref.font||'Vazirmatn'},Tahoma`,6*S);mid('مبایعه‌نامه',`bold ${6.8*S}px ${pref.font||'Vazirmatn'},Tahoma`,9*S);mid(h.name.replace(/^مشاور /,''),`bold ${5.6*S}px ${pref.font||'Vazirmatn'},Tahoma`,8*S);
+y=ht+Math.max(y-ht,Math.max(h.right.length,h.left.length)*5*S)+3*S;x.fillRect(M,y,c.width-2*M,S/2);y+=S;top=y;
+const cw=(c.width-2*M-gap*(cols-1))/cols;
+const line=(t,bold)=>{if(y+lh>c.height-M-(pages.length>=sheets?SH:0)){if(col<cols-1){col++;y=top}else fresh()}y+=lh;x.font=(bold?'bold ':'')+f;x.textAlign='right';x.fillText(t,c.width-M-col*(cw+gap),y)};
+for(const para of text.split('\n')){
+const bold=/^(ماده|مبایعه‌نامه|حدود|توضیحات|امضاها)/.test(para);x.font=(bold?'bold ':'')+f;
+let l='';
+for(const w of para.split(' ')){const t=l?l+' '+w:w;if(l&&x.measureText(t).width>cw){line(l,bold);x.font=(bold?'bold ':'')+f;l=w}else l=t}
+line(l,bold)}
+if(y>c.height-M-SH)fresh();
+const w=(c.width-2*M)/3;x.textAlign='center';
+sigs().forEach(([t,n],i)=>{const cx=c.width-M-w*i-w/2;let yy=c.height-M-SH+7*S;x.font=`bold ${3.6*S}px ${pref.font||'Vazirmatn'},Tahoma`;x.fillText(t,cx,yy,w);x.font=`${3*S}px ${pref.font||'Vazirmatn'},Tahoma`;n.forEach(l=>{yy+=5.5*S;x.fillText(l,cx,yy,w-4*S)})});
+return pages};
+let mm=+pref.osize||4.6,pages=draw(mm);
+while(!pref.osize&&pages.length>sheets&&mm>2){mm-=.1;pages=draw(mm)}
+const pdf=new jspdf.jsPDF({unit:'mm',format:size});
+pages.forEach((c,i)=>{if(i)pdf.addPage(size);pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,W,H)});
+return pdf.output('blob')}
+function makeWord(size){
+const [W,H]=MM[size].map(v=>Math.round(v*56.69));
+const children=$('out').textContent.split('\n').map(t=>new docx.Paragraph({bidirectional:true,children:[new docx.TextRun({text:t,rightToLeft:true,font:pref.font||'Tahoma',size:pref.osize?Math.round(pref.osize*5.7):size==='a4'?19:22})]}));
+const h=head(),par=(t,o={},r={})=>new docx.Paragraph({bidirectional:true,alignment:'center',...o,children:[new docx.TextRun({text:t,rightToLeft:true,font:pref.font||'Tahoma',size:22,...r})]});
+const cell=(a,al)=>new docx.TableCell({width:{size:33,type:'pct'},children:a.map(t=>par(t,{alignment:al}))});
+children.unshift(new docx.Table({visuallyRightToLeft:true,width:{size:100,type:'pct'},rows:[new docx.TableRow({children:[cell(h.right,'start'),new docx.TableCell({width:{size:34,type:'pct'},children:[['بسم‌الله الرحمن الرحیم',28],['مبایعه‌نامه',36],[h.name.replace(/^مشاور /,''),32]].map(([t,z])=>par(t,{},{bold:true,boldComplexScript:true,size:z,sizeComplexScript:z}))}),cell(h.left,'end')]})]}));
+children.push(new docx.Table({visuallyRightToLeft:true,width:{size:100,type:'pct'},rows:[new docx.TableRow({cantSplit:true,height:{value:1700,rule:'atLeast'},children:sigs().map(([t,n])=>new docx.TableCell({children:[par(t,{},{bold:true,boldComplexScript:true}),...n.map(l=>par(l))]}))})]}));
+return docx.Packer.toBlob(new docx.Document({sections:[{properties:{page:{size:{width:W,height:H},margin:{top:510,bottom:510,left:510,right:510},borders:Object.fromEntries(['Top','Bottom','Left','Right'].map(k=>['pageBorder'+k,{style:'double',size:12,color:'000000',space:18}]))}},children}]}))}
+$('fab').onclick=()=>{$('msg').textContent='';$('sheet').showModal()};
+$('shut').onclick=()=>$('sheet').close();
+(async()=>{
+const dl=window.claude&&await window.claude.use('downloads');
+const out=async(ext,note)=>{
+if(!dl){$('msg').textContent='دانلود در این نما در دسترس نیست.';return}
+const size=$('size').value;$('msg').textContent='در حال ساخت فایل…';
+try{await dl.save({filename:`mobayenameh-${size}.${ext}`,data:await (ext==='pdf'?makePdf:makeWord)(size)});$('msg').textContent=note}
+catch(e){$('msg').textContent='فایل ذخیره نشد؛ دوباره امتحان کنید.'}};
+$('save').onclick=()=>out($('ftype').value,'فایل آماده شد.');
+const give=async(name,make)=>{if(!dl){$('msg').textContent='دانلود در این نما در دسترس نیست.';return}try{await dl.save({filename:name,data:await make()});$('msg').textContent='فایل آماده شد.'}catch(e){$('msg').textContent='فایل ساخته یا ذخیره نشد.'}};
+$('scanpdf').onclick=()=>{if(!scans.length){$('msg').textContent='اول عکس مدارک را انتخاب کنید.';return}give('madarek.pdf',()=>{const pdf=new jspdf.jsPDF();scans.forEach((c,i)=>{if(i&&i%3===0)pdf.addPage();const k=Math.min(190/c.width,88/c.height),w=c.width*k,h=c.height*k;pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',(210-w)/2,7+(i%3)*96,w,h)});return pdf.output('blob')})};
+$('blank').onclick=()=>give('mobayenameh-kham.docx',()=>docx.Packer.toBlob(new docx.Document({sections:[{children:TPL.replace(/\[.+?\]/g,'…………').replace('{fee}','…………').split('\n').map(t=>new docx.Paragraph({bidirectional:true,children:[new docx.TextRun({text:t,rightToLeft:true,font:'Tahoma',size:20})]}))}]})));
+$('print').onclick=()=>out('pdf','PDF را باز کنید و از همان‌جا چاپ بگیرید.');
+})();
+</script>
+<div id="pr"></div>
+<style>#pr{display:none}@media print{body>*:not(main):not(#pr),#f{display:none!important}main{display:block;padding:0}#paper{display:block!important;position:static;max-height:none;box-shadow:none}body.scan main{display:none}body.scan #pr{display:block}#pr img{display:block;margin:0 auto 6mm;max-width:100%;max-height:85mm;break-inside:avoid}}</style>
+<script>
+const word=(name,el)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff<html dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma;font-size:10pt">'+el.innerHTML+'</body></html>'],{type:'application/msword'}));a.download=name;a.click()};
+const printIt=scan=>{$('sheet').close();document.body.classList.toggle('scan',scan);const st=$('pgsize')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'pgsize'}));st.textContent=`@page{size:${$('size').value};margin:7mm}`;window.print()};
+const pre=t=>{const e=document.createElement('div'),x=e.appendChild(document.createElement('div'));x.style.whiteSpace='pre-wrap';x.textContent=t;return e};
+$('print').onclick=()=>printIt(false);
+$('save').onclick=()=>$('ftype').value==='pdf'?printIt(false):word('mobayenameh.doc',pre([...head().right,...head().left,'بسم‌الله الرحمن الرحیم','مبایعه‌نامه',head().name,'',$('out').textContent,'',...sigs().map(([t,n])=>[t,...n].join('\n'))].join('\n')));
+$('blank').onclick=()=>word('mobayenameh-kham.doc',pre(TPL.replace(/\[.+?\]/g,'…………').replace('{fee}','…………')));
+$('scanpdf').onclick=()=>{if(!scans.length){$('msg').textContent='اول عکس مدارک را انتخاب کنید.';return}$('pr').replaceChildren(...scans.map(c=>Object.assign(new Image(),{src:c.toDataURL('image/jpeg',.9)})));setTimeout(()=>printIt(true),300)};
+</script>
+<!--app-->
+<style>
+:root,html.dark{--bg:#0c0f0f;--card:#151a1a;--field:#1e2525;--line:#29302f;--ink:#eef3f1;--mute:#98a6a2;--seal:#12876b;--jt:#56d3ae}
+html:not(.dark){--bg:#f3f6f5;--card:#fff;--field:#eef2f1;--line:#dde5e2;--ink:#10201c;--mute:#5d6f69;--jt:#0d6e57}
+button{min-height:44px;transition:transform .12s,filter .12s}button:active{transform:scale(.97)}
+.chips button,#steps button,nav button{min-height:36px}.day{min-height:36px}
+#top,#nav{background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(14px)}
+fieldset{box-shadow:0 8px 24px #0002}small,legend::after{color:var(--jt)}
+#app{max-width:720px;margin:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 110px;animation:in .2s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+body:not([data-pg=contract]) #top,body:not([data-pg=contract]) main,body[data-pg=contract] #app{display:none}
+body[data-pg=contract] main{padding-bottom:170px}
+.pager button,#f .pager button{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+#nav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:22px;padding:6px;z-index:8}
+#nav button{margin:0;padding:4px 0;background:none;color:var(--mute);font-size:.68rem;font-weight:400;display:grid;justify-items:center}
+#nav button[aria-current=page]{color:var(--jt);background:var(--field);font-weight:700}
+#app h2{margin:0 0 12px;font-size:1.35rem}#app h3{font-size:.95rem;margin:18px 0 8px}
+.hero{background:linear-gradient(135deg,#0f6e58,#0a3b31);color:#fff;border-radius:24px;padding:18px;box-shadow:0 14px 34px #0f6e5840}.hero b{font-size:1.5rem;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stat,.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.stat b{display:block;font-size:1.4rem;color:var(--jt)}.stat span,.item span{color:var(--mute);font-size:.8rem}
+.stat.warn b{color:#f0b24a}
+.item{display:block;width:100%;text-align:right;color:var(--ink);font-weight:400;margin:0 0 8px}.item b{display:block}
+.time{border-inline-start:2px solid var(--seal);padding-inline-start:14px}.time p{margin:0 0 10px;font-size:.85rem}
+.bars{display:flex;gap:8px;align-items:end;height:130px;background:var(--card);border-radius:18px;padding:12px}
+.bars div{flex:1;text-align:center;font-size:.65rem;color:var(--mute)}.bars i{display:inline-block;width:9px;margin:0 1px;border-radius:5px;background:var(--seal)}.bars i+i{background:#e0785a}
+#dlg label{margin-bottom:8px}
+.addr select,#copy,#clear{color:var(--jt)}
+</style>
+<div id="app"></div><nav id="nav" aria-label="بخش‌ها"></nav><dialog id="dlg"></dialog>
+<script>
+(()=>{
+let db={files:[],customers:[],money:[],contracts:[],log:[]};try{Object.assign(db,JSON.parse(localStorage.getItem('crm'))||{})}catch(e){}
+const h=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(Boolean));return e};
+const store=msg=>{if(msg)db.log=[{t:msg,at:Date.now()},...db.log].slice(0,30);try{localStorage.setItem('crm',JSON.stringify(db))}catch(e){alert('ذخیره نشد')}};
+const num=v=>Number(digits(String(v||'')))||0,toman=n=>(n<0?'−':'')+(n?commas(String(Math.abs(n))):'۰')+' تومان';
+const today=()=>{const j=jal(new Date()),z=n=>fa(n).padStart(2,'۰');return `${fa(j.year)}/${z(j.month)}/${z(j.day)}`};
+const S={files:{t:'فایل‌های ملکی',one:'فایل',f:{title:'عنوان',kind:['فروش','اجاره','رهن'],status:['فعال','معامله‌شده','بایگانی'],area:'متراژ',price:'قیمت (تومان)',place:'موقعیت',owner:'مالک و تلفن'},row:x=>[x.title,[x.kind,x.status,x.area&&x.area+' متر',x.price&&toman(num(x.price))].filter(Boolean).join(' • ')]},
+customers:{t:'مشتریان',one:'مشتری',f:{title:'نام',phone:'تلفن',need:'درخواست',follow:'تاریخ پیگیری',note:'یادداشت'},row:x=>[x.title,[x.phone,x.need,x.follow&&'پیگیری '+x.follow].filter(Boolean).join(' • ')]},
+money:{t:'حسابداری',one:'تراکنش',f:{title:'شرح',kind:['درآمد','هزینه'],amount:'مبلغ (تومان)',date:'تاریخ'},row:x=>[x.title,`${x.kind} • ${toman(num(x.amount))} • ${x.date||''}`]}};
+const dlg=$('dlg');
+function edit(key,item){const c=S[key],v={...item},els=[h('h3',{textContent:(item?'ویرایش ':'ثبت ')+c.one})];
+for(const [k,l] of Object.entries(c.f)){const i=Array.isArray(l)?h('select',{},...l.map(o=>h('option',{textContent:o}))):h('input',{placeholder:l,ariaLabel:l});
+if(v[k])i.value=v[k];else if(k==='date')i.value=today();v[k]=i.value;i.oninput=i.onchange=()=>v[k]=i.value;
+if(k==='follow'||k==='date'){i.readOnly=true;i.onclick=()=>{const j=jal(new Date());cal(i,j.year,j.month)}}
+els.push(h('label',{},i))}
+const note=h('small',{}),ok=h('button',{type:'button',textContent:'ذخیره',onclick:()=>{if(!v.title?.trim()){note.textContent=c.f.title+' را بنویسید.';return}
+if(item)Object.assign(item,v);else db[key].unshift(v);store(`${item?'ویرایش':'ثبت'} ${c.one}: ${v.title}`);dlg.close();go(page)}});
+let sure=false;const del=item&&h('button',{type:'button',textContent:'حذف',onclick:()=>{if(!sure){sure=true;del.textContent='برای حذف دوباره بزنید';return}db[key].splice(db[key].indexOf(item),1);store(`حذف ${c.one}: ${item.title}`);dlg.close();go(page)}});
+dlg.replaceChildren(...[...els,note,ok,del,h('button',{type:'button',textContent:'انصراف',onclick:()=>dlg.close()})].filter(Boolean));dlg.showModal()}
+const card=(a,b,fn)=>h('button',{type:'button',className:'item',onclick:fn},h('b',{textContent:a}),h('span',{textContent:b}));
+const stat=(l,v,go_,warn)=>h('div',{className:'stat'+(warn?' warn':''),onclick:()=>go(go_),role:'button',tabIndex:0},h('b',{textContent:v}),h('span',{textContent:l}));
+const sum=k=>db.money.filter(x=>x.kind===k).reduce((a,x)=>a+num(x.amount),0);
+function chart(){let {year:y,month:m}=jal(new Date());const cols=[];for(let n=0;n<6;n++){const key=`${fa(y)}/${fa(m).padStart(2,'۰')}/`,s=k=>db.money.filter(x=>x.kind===k&&x.date?.startsWith(key)).reduce((a,x)=>a+num(x.amount),0);cols.unshift([MN[m-1],s('درآمد'),s('هزینه')]);if(!--m){m=12;y--}}
+const max=Math.max(1,...cols.flatMap(c=>c.slice(1)));
+return h('div',{},h('h3',{textContent:'درآمد (سبز) و هزینه (نارنجی)، ۶ ماه اخیر'}),h('div',{className:'bars'},...cols.map(([n,a,b])=>h('div',{},...[a,b].map(v=>{const i=h('i',{title:toman(v)});i.style.height=(v/max*85+2)+'px';return i}),h('br',{}),n))))}
+const due=()=>db.customers.filter(x=>x.follow&&x.follow<=today());
+const views={
+home:()=>[h('div',{className:'hero'},h('span',{textContent:'املاک دهکده • '+today()}),h('b',{textContent:toman(sum('درآمد')-sum('هزینه'))}),h('span',{textContent:'تراز کل حساب'})),
+h('div',{className:'grid'},stat('قرارداد فعال',fa(db.contracts.filter(x=>x.status==='فعال').length),'contracts'),stat('فایل فعال',fa(db.files.filter(x=>x.status==='فعال').length),'files'),stat('مشتری',fa(db.customers.length),'customers'),stat('پیگیری امروز و معوق',fa(due().length),'customers',due().length)),
+h('div',{className:'grid'},...[['قرارداد تازه','contract'],['ثبت فایل','files'],['ثبت مشتری','customers'],['ثبت تراکنش','money']].map(([t,k])=>h('button',{type:'button',textContent:'+ '+t,onclick:()=>{go(k);if(S[k])edit(k)}}))),
+...due().map(x=>card('📌 '+x.title,x.need||x.phone||'',()=>edit('customers',x))),chart(),h('h3',{textContent:'فعالیت‌های اخیر'}),
+h('div',{className:'time'},...(db.log.length?db.log.slice(0,8):[{t:'هنوز فعالیتی ثبت نشده است.'}]).map(a=>h('p',{textContent:a.t+(a.at?' — '+new Date(a.at).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'}):'')})))],
+contracts:()=>[h('h2',{textContent:'قراردادهای ثبت‌شده'}),...db.contracts.flatMap(x=>[card(x.title,`${x.date} • ${x.price} ریال • ${x.status}`,()=>{d={...x.data};save();build();go('contract')}),h('button',{type:'button',textContent:x.status==='فعال'?'علامت‌گذاری: خاتمه‌یافته':'فعال کردن دوباره',onclick:()=>{x.status=x.status==='فعال'?'خاتمه‌یافته':'فعال';store('تغییر وضعیت: '+x.title);go('contracts')}})]),!db.contracts.length&&h('p',{textContent:'در صفحهٔ قرارداد دکمهٔ «ثبت در قراردادها» را بزنید.'})],
+more:()=>[h('h2',{textContent:'بیشتر'}),card('قراردادهای ثبت‌شده','باز کردن و تغییر وضعیت',()=>go('contracts')),card('حسابداری','درآمد و هزینه',()=>go('money')),card('گزارش‌ها','خلاصهٔ عملکرد',()=>go('reports')),card('تنظیمات','ظاهر، فیلدها و متن قرارداد',()=>$('gear').click())],
+reports:()=>[h('h2',{textContent:'گزارش‌ها'}),h('div',{className:'grid'},stat('جمع درآمد',toman(sum('درآمد')),'money'),stat('جمع هزینه',toman(sum('هزینه')),'money'),stat('فایل معامله‌شده',fa(db.files.filter(x=>x.status==='معامله‌شده').length),'files'),stat('کل قراردادها',fa(db.contracts.length),'contracts')),chart()]};
+for(const key in S)views[key]=()=>{const list=h('div',{}),fill=q=>list.replaceChildren(...db[key].filter(x=>Object.values(x).join(' ').includes(q)).map(x=>card(...S[key].row(x),()=>edit(key,x))));fill('');
+return[h('h2',{textContent:S[key].t}),h('input',{placeholder:'جستجو…',ariaLabel:'جستجو',oninput:e=>fill(e.target.value)}),h('button',{type:'button',textContent:'+ ثبت '+S[key].one,onclick:()=>edit(key)}),h('h3',{textContent:fa(db[key].length)+' مورد'}),list]};
+const tabs=[['home','داشبورد','M3 11 12 4l9 7M5 10v10h14V10'],['files','فایل‌ها','M3 7h7l2 2h9v11H3z'],['contract','قرارداد','M6 3h9l4 4v14H6zM9 12h7M9 16h7'],['customers','مشتریان','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 15-5 16 0'],['more','بیشتر','M5 12h.01M12 12h.01M19 12h.01']];
+let page='home';
+function go(p){page=p;document.body.dataset.pg=p;if(views[p])$('app').replaceChildren(...views[p]().filter(Boolean));
+const on=views[p]&&['contracts','money','reports'].includes(p)?'more':p;[...$('nav').children].forEach(b=>b.setAttribute('aria-current',b.dataset.p===on?'page':'false'));scrollTo(0,0)}
+$('nav').append(...tabs.map(([p,t,i])=>{const b=h('button',{type:'button',onclick:()=>go(p)});b.dataset.p=p;b.innerHTML=svg(i);b.append(t);return b}));
+const reg=h('button',{type:'button',textContent:'ثبت در قراردادها',onclick:()=>{const g=l=>d[K(l)]||'',title=`${g('نام فروشنده')||'فروشنده'} ← ${g('نام خریدار')||'خریدار'}`;
+const old=db.contracts.find(x=>x.title===title&&x.date===g('تاریخ قرارداد')),rec={title,date:g('تاریخ قرارداد'),price:g('ثمن به ریال')||'۰',status:old?.status||'فعال',data:{...d}};
+if(old)Object.assign(old,rec);else db.contracts.unshift(rec);store('ثبت قرارداد: '+title);reg.textContent='ثبت شد ✓';setTimeout(()=>reg.textContent='ثبت در قراردادها',2000)}});
+$('f').append(reg);
+document.querySelector('[data-p=accent]').prepend(h('option',{value:'#12876b',textContent:'یشمی'}));
+if(!pref.mode)pref.mode='dark';if(!pref.v2){pref.v2=1;pref.mode='dark';pref.accent='#12876b'}
+applyPrefs();document.querySelectorAll('[data-p]').forEach(e=>{if(e.tagName==='SELECT'&&pref[e.dataset.p])e.value=pref[e.dataset.p]});
+try{localStorage.setItem('mset',JSON.stringify(pref))}catch(e){}
+go('home')})();
+</script>
+<!--ui-->
+<style>
+form input,form select,form textarea,#app input,#dlg input,#dlg select{border:var(--bw,1px) solid var(--bc,transparent);border-radius:var(--rad,12px);font-size:var(--fs,16px)}
+form input,form select,form textarea{padding-block:var(--pad,10px)}
+button,.addr,fieldset{border-radius:var(--rad,12px)}.addr{border:var(--bw,1px) solid var(--bc,transparent)}.addr input,.addr select{border:0}
+fieldset.bounds.bounds{grid-template-columns:.7fr 1.3fr .7fr 1.3fr;gap:6px}.bounds input{padding-inline:6px}
+#clr{display:block;width:32px;height:32px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--line);color:var(--ink);position:relative;z-index:2;font-size:18px;line-height:32px}
+#prefs label:has([data-p=size]),#prefs label:has([data-p=pad]),#prefs label:has([data-p=border]){display:none}
+#prefs input[type=range]{padding:0;accent-color:var(--seal)}#prefs label{margin-bottom:8px}
+</style>
+<script>
+(()=>{
+let ui={bw:1,bc:'',rad:12,fs:16,pad:10,zoom:100,app:'Vazirmatn',doc:0};try{Object.assign(ui,JSON.parse(localStorage.getItem('mui'))||{})}catch(e){}
+const keep=()=>{try{localStorage.setItem('mui',JSON.stringify(ui))}catch(e){}};
+const el=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const opts=a=>a.map(([v,t])=>el('option',{value:v,textContent:t}));
+function apply(){const s=document.documentElement.style;s.setProperty('--bw',ui.bw+'px');s.setProperty('--rad',ui.rad+'px');s.setProperty('--fs',ui.fs+'px');s.setProperty('--pad',ui.pad+'px');
+ui.bc?s.setProperty('--bc',ui.bc):s.removeProperty('--bc');document.body.style.zoom=ui.zoom/100;document.body.style.fontFamily=ui.app+',Tahoma,sans-serif';
+$('paper').style.fontFamily=(pref.font||'Vazirmatn')+',Tahoma';$('out').style.fontSize=pref.osize?pref.osize*4+'px':''}
+const rows=[];
+const range=(k,t,min,max,unit)=>{const out=el('span',{}),i=el('input',{type:'range',min,max,value:ui[k]}),show=()=>out.textContent=`${t}: ${toFa(String(i.value))} ${unit}`;i.oninput=()=>{ui[k]=+i.value;show();apply();keep()};show();return el('label',{},out,i)};
+const pick=(k,t,list)=>{const s=el('select',{},...opts(list));s.value=ui[k];s.onchange=()=>{ui[k]=s.value;apply();keep()};return el('label',{},t,s)};
+const FONTS=[['Vazirmatn','وزیرمتن'],['Tahoma','تاهوما'],["'Noto Naskh Arabic'",'نسخ']];
+const appFont=pick('app','فونت اپ',FONTS);
+const addUser=()=>{[appFont.querySelector('select'),document.querySelector('[data-p=font]')].forEach(s=>{if(![...s.options].some(o=>o.value==='UserFont'))s.append(...opts([['UserFont','فونت من']]))})};
+async function load(url){const f=new FontFace('UserFont',`url(${url})`);await f.load();document.fonts.add(f);addUser();appFont.querySelector('select').value=ui.app;document.querySelector('[data-p=font]').value=pref.font||'Vazirmatn';apply()}
+const note=el('small',{});
+const file=el('input',{type:'file',accept:'.ttf,.otf,.woff,.woff2',onchange:()=>{const r=new FileReader();r.onload=async()=>{try{await load(r.result)}catch(e){note.textContent='این فایل فونت خوانده نشد.';return}
+try{localStorage.setItem('mfont',r.result);note.textContent='فونت اضافه شد.'}catch(e){note.textContent='فونت بزرگ است و فقط تا بستن اپ می‌ماند.'}};if(file.files[0])r.readAsDataURL(file.files[0])}});
+const doc=range('doc','متن سند (۰ = خودکار)',0,6,'');const di=doc.querySelector('input');di.step=.2;di.value=pref.osize||0;const old=di.oninput;di.oninput=()=>{old();pref.osize=ui.doc?String(ui.doc):'';try{localStorage.setItem('mset',JSON.stringify(pref))}catch(e){}document.querySelector('[data-p=osize]').value=pref.osize;apply()};
+$('pclose').before(el('b',{textContent:'کادرها'}),range('bw','ضخامت بوردر',0,4,'px'),pick('bc','رنگ بوردر',[['','بدون رنگ'],['#8a9591','خاکستری'],['#12876b','یشمی'],['#c9a227','طلایی']]),range('rad','گردی گوشه‌ها',0,26,'px'),range('fs','اندازهٔ نوشتهٔ فیلد',13,24,'px'),range('pad','ارتفاع داخلی',4,18,'px'),
+el('b',{textContent:'فونت و اندازه'}),appFont,range('zoom','اندازهٔ کل اپ',85,125,'٪'),el('label',{},'افزودن فونت (ttf / otf / woff)',file),note,doc);
+document.querySelector('[data-p=font]').addEventListener('change',()=>setTimeout(apply));
+try{const u=localStorage.getItem('mfont');if(u)load(u)}catch(e){}
+// text colors
+{const st=el('style',{textContent:'#f :is(input,select,textarea){color:var(--co,var(--ink))}#f .party.s :is(input,select,textarea){color:var(--cs,var(--ink))}#f .party.b :is(input,select,textarea){color:var(--cb,var(--ink))}#prefs input[type=color]{height:44px;padding:4px;cursor:pointer}'});document.head.append(st);
+const KEYS=[['cs','رنگ متن فروشنده'],['cb','رنگ متن خریدار'],['co','رنگ متن بقیهٔ فیلدها']];
+const paint=()=>KEYS.forEach(([k])=>ui[k]?document.documentElement.style.setProperty('--'+k,ui[k]):document.documentElement.style.removeProperty('--'+k));
+const inputs=KEYS.map(([k,t])=>{const i=el('input',{type:'color',value:ui[k]||'#12876b'});i.oninput=()=>{ui[k]=i.value;paint();keep()};return el('label',{},t,i)});
+$('pclose').before(el('b',{textContent:'رنگ متن ورودی'}),...inputs,el('button',{type:'button',textContent:'رنگ پیش‌فرض',onclick:()=>{KEYS.forEach(([k])=>delete ui[k]);paint();keep()}}));paint()}
+// digit checks
+{const RULES=[[/کد ملی/,10,'کد ملی'],[/صیادی/,16,'شماره صیادی'],[/تلفن/,11,'تلفن (با پیش‌شماره)']];
+const check=(i,done)=>{if(!i.matches||!i.matches('#f input,#dlg input'))return;const name=i.placeholder||i.parentElement.textContent;if(name.includes('مالک'))return;const r=RULES.find(x=>x[0].test(name));if(!r)return;
+const v=digits(i.value),n=v.length;let msg='';
+if(n>r[1]||(done&&n&&n<r[1]))msg=`${r[2]} باید ${toFa(String(r[1]))} رقم باشد (الان ${toFa(String(n))})`;
+else if(r[1]===10&&n===10){const s=[...v.slice(0,9)].reduce((a,x,k)=>a+x*(10-k),0)%11;if(+v[9]!==(s<2?s:11-s))msg='کد ملی معتبر نیست'}
+if(!i.err){if(!msg)return;i.err=el('span',{className:'err'});i.err.setAttribute('role','alert');i.parentElement.append(i.err)}
+i.err.textContent=msg;i.style.borderColor=msg?'#ff6b60':''};
+document.head.append(el('style',{textContent:'.err{display:block;color:#ff6b60;font-size:12px;line-height:1.6}.err:empty{display:none}'}));
+document.addEventListener('input',e=>check(e.target));
+document.addEventListener('focusout',e=>check(e.target,true));
+const all=()=>document.querySelectorAll('#f input').forEach(i=>check(i,true));
+new MutationObserver(()=>setTimeout(all)).observe($('fields'),{childList:true});setTimeout(all)}
+// clear button
+const clr=el('button',{type:'button',id:'clr',textContent:'×'});clr.setAttribute('aria-label','پاک کردن فیلد');let cur;
+clr.onpointerdown=e=>e.preventDefault();clr.onclick=()=>{cur.value='';cur.dispatchEvent(new Event('input',{bubbles:true}));cur.focus()};
+document.addEventListener('focusin',e=>{const i=e.target;if(i===clr)return;clr.remove();if(!i.matches('input:not([type=file]):not([type=range]):not([type=color]),textarea')||i.readOnly)return;cur=i;const m=(i.offsetHeight+32)/2;clr.style.margin=`-${m}px auto ${m-32}px 6px`;i.after(clr)});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(document.activeElement!==cur&&document.activeElement!==clr)clr.remove()}));
+const bounds=()=>$('fields').querySelectorAll('fieldset').forEach(f=>f.classList.toggle('bounds',f.querySelector('legend').textContent.startsWith('حدود')));
+new MutationObserver(bounds).observe($('fields'),{childList:true});bounds();apply()})();
+</script>
+</body>
+</html>
