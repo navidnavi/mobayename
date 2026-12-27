@@ -677,6 +677,70 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(document.activeEleme
 const bounds=()=>$('fields').querySelectorAll('fieldset').forEach(f=>f.classList.toggle('bounds',f.querySelector('legend').textContent.startsWith('حدود')));
 new MutationObserver(bounds).observe($('fields'),{childList:true});bounds();apply()})();
 </script>
+<!--att-->
+<style>
+dialog>.x{position:sticky;top:0;float:left;width:40px;height:40px;min-height:40px;margin:0 0 4px;padding:0;border-radius:50%;background:var(--field);color:var(--ink);font-size:22px;z-index:3}
+#att{width:min(520px,96vw)}#att .bar{display:flex;gap:6px;flex-wrap:wrap}#att .bar button{width:auto;flex:1;margin:0;font-size:.8rem}
+#att .bar button[aria-pressed=false]{background:var(--field);color:var(--ink)}
+#att .list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#att .doc{background:var(--field);border-radius:14px;padding:6px}
+#att img{width:100%;height:110px;object-fit:cover;border-radius:10px}#att .doc button{margin:4px 0 0;font-size:.75rem;padding:4px}
+</style>
+<dialog id="att"></dialog>
+<script>
+(()=>{
+const el=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(Boolean));return e};
+// close button on every dialog
+const fix=()=>document.querySelectorAll('dialog').forEach(g=>{g.querySelectorAll('button').forEach(b=>{if(['بستن','انصراف'].includes(b.textContent.trim()))b.hidden=true});
+if(!g.querySelector(':scope>.x')){const x=el('button',{type:'button',className:'x',textContent:'×',onclick:()=>g.close()});x.setAttribute('aria-label','بستن');g.prepend(x)}});
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});
+const CATS=['مدارک شناسایی','چک‌ها','اسناد قدیمی','مدارک اداری','سایر'];
+let mem=[],seq=1,idb=null;
+const open=new Promise(ok=>{try{const r=indexedDB.open('docs',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(idb=r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
+const op=async(mode,fn)=>{await open;if(!idb)return null;return new Promise((ok,no)=>{const t=idb.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+const all=async()=>(await op('readonly',s=>s.getAll()))||mem;
+const put=async x=>{if((await open)){await op('readwrite',s=>s.put(x))}else if(!x.id){x.id=seq++;mem.push(x)}};
+const del=async id=>{if(await open)await op('readwrite',s=>s.delete(id));else mem=mem.filter(x=>x.id!==id)};
+const shrink=async f=>{const m=await createImageBitmap(f),k=Math.min(1,1800/Math.max(m.width,m.height)),c=el('canvas',{width:m.width*k,height:m.height*k});c.getContext('2d').drawImage(m,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)};
+const dlg=$('att');let cat=CATS[0],msg='',ai=null;
+const save=async(name,blob)=>{const d_=window.claude&&await window.claude.use('downloads');if(d_)return d_.save({filename:name,data:blob});const a=el('a',{href:URL.createObjectURL(blob),download:name});a.click()};
+async function makeDocs(items){if(!items.length){msg='موردی انتخاب نشده است.';return draw()}
+if(!window.jspdf){if(typeof printIt==='function'){$('pr').replaceChildren(...items.map(x=>el('img',{src:x.src})));dlg.close();setTimeout(()=>printIt(true),300)}else{msg='ساخت PDF در دسترس نیست.';draw()}return}
+const pdf=new jspdf.jsPDF();let slot=0,first=true;const page=()=>{if(!first)pdf.addPage();first=false};
+for(const x of items){const m=new Image();m.src=x.src;await m.decode();const small=x.cat===CATS[0]||x.cat===CATS[1],H=small?90:281;
+if(!small||slot===0)page();const k=Math.min(194/m.width,H/m.height),w=m.width*k,h=m.height*k;pdf.addImage(x.src,'JPEG',(210-w)/2,8+(small?slot*96:0),w,h);slot=small?(slot+1)%3:0}
+try{await save('madarek.pdf',pdf.output('blob'))}catch(e){msg='فایل ذخیره نشد.';draw()}}
+async function draw(){const items=await all(),shown=items.filter(x=>x.cat===cat);
+const pick=camera=>{const i=el('input',{type:'file',accept:'image/*',multiple:!camera});if(camera)i.setAttribute('capture','environment');i.onchange=async()=>{let bad=0;for(const f of i.files){try{await put({cat,name:cat+' '+toFa(String(shown.length+1)),src:await shrink(f),note:''})}catch(e){bad++}}msg=bad?'برخی عکس‌ها ذخیره نشد.':'';draw()};i.click()};
+const btn=(t,fn,p)=>el('button',{type:'button',textContent:t,onclick:fn,...p});
+dlg.replaceChildren(el('h3',{textContent:'پیوست مدارک'}),
+el('div',{className:'bar'},...CATS.map(c=>{const b=btn(`${c} (${toFa(String(items.filter(x=>x.cat===c).length))})`,()=>{cat=c;draw()});b.setAttribute('aria-pressed',c===cat);return b})),
+el('div',{className:'bar'},btn('دوربین',()=>pick(true)),btn('انتخاب از گالری',()=>pick(false))),
+el('div',{className:'list'},...shown.map(x=>{let sure=false;const name=el('input',{value:x.name,ariaLabel:'نام مدرک',onchange:e=>{x.name=e.target.value;put(x)}});
+const rm=btn('حذف',async()=>{if(!sure){sure=true;rm.textContent='دوباره بزنید';return}await del(x.id);draw()});
+const read=ai&&btn('خواندن با هوش مصنوعی',async()=>{read.textContent='در حال خواندن…';try{const r=await ai.json('This is a photo of a document the user is attaching to their own real estate contract. Reply in Persian, JSON only: {"text":"document type and the key readable details; never guess"}',{images:[await (await fetch(x.src)).blob()],modelTier:'complex'});x.note=String(r.text||'');await put(x);draw()}catch(e){read.textContent='خوانده نشد؛ دوباره'}});
+return el('div',{className:'doc'},el('img',{src:x.src,alt:x.name}),name,x.note&&el('small',{textContent:x.note}),read,rm)})),
+el('p',{textContent:msg||(shown.length?'':'در این دسته مدرکی نیست.')}),
+btn('PDF همین دسته',()=>makeDocs(shown)),btn('PDF همهٔ مدارک',()=>makeDocs(items)));msg=''}
+const openAtt=()=>{draw();if(!dlg.open)dlg.showModal()};
+// top buttons
+const ico=q=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${q}"/></svg>`;
+const tool=(b,label,path)=>{b.innerHTML=ico(path);b.title=label;b.setAttribute('aria-label',label);$('tools').append(b);return b};
+tool(el('button',{type:'button',onclick:openAtt}),'پیوست مدارک','M20 11 12 19a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7-7');
+const reg=[...document.querySelectorAll('#f button')].find(b=>b.textContent==='ثبت در قراردادها');
+if(reg){const P='M5 3h11l3 3v15H5zM8 3v5h7V3M8 14l3 3 5-5',run=reg.onclick;tool(reg,'ثبت در قراردادها',P);reg.onclick=()=>{run();reg.innerHTML=ico('M5 13l4 4L19 7');setTimeout(()=>reg.innerHTML=ico(P),2100)}}
+['scan','thumbs','scanpdf'].forEach(id=>{const e=$(id);if(e)(id==='scan'?e.parentElement:e).hidden=true});
+$('shut').before(el('button',{type:'button',textContent:'پیوست مدارک',onclick:()=>{$('sheet').close();openAtt()}}));
+// cheque camera (AI)
+(async()=>{ai=window.claude&&await window.claude.use('sample');if(ai&&!(await ai.limits()).images)ai=null;if(!ai)return;
+const add=()=>document.querySelectorAll('#fields .party:not(.s):not(.b)>fieldset').forEach((fs,n)=>{if(fs.querySelector('.chq'))return;const b=el('button',{type:'button',className:'chq ocr'}),note=el('small',{});b.style.gridColumn=note.style.gridColumn='1/-1';b.innerHTML=ico('M3 8h4l2-3h6l2 3h4v11H3zM12 16.500a3.5 3.5 0 1 0 0-7 3.500 3.500 0 0 0 0 7z')+'<span>اسکن چک</span>';
+b.onclick=()=>{const i=el('input',{type:'file',accept:'image/*'});i.setAttribute('capture','environment');i.onchange=async()=>{const f=i.files[0];if(!f)return;note.textContent='در حال خواندن چک…';try{const r=await ai.json('Photo of an Iranian bank cheque for the user\'s own sales contract. JSON only: {"sayad":"16 digit Sayad id","date":"Jalali yyyy/mm/dd","rial":"amount in rial, digits"}. Use "" if unreadable; never guess.',{images:[f],modelTier:'complex',cache:false});
+const k=`c${n+1}_`,id=digits(String(r.sayad||'')),am=digits(String(r.rial||''));if(id)d[k+'id']=toFa(id);if(r.date)d[k+'date']=toFa(String(r.date));if(am)d[k+'amt']=commas(am);window.save_=1;
+try{await put({cat:CATS[1],name:'چک '+toFa(String(n+1)),src:await shrink(f),note:''})}catch(e){}
+localStorage.setItem('m',JSON.stringify(d));build()}catch(e){note.textContent='چک خوانده نشد؛ دستی وارد کنید.'}};i.click()};
+fs.querySelector('legend').after(b,note)});
+new MutationObserver(add).observe($('fields'),{childList:true});add()})();
+fix()})();
+</script>
 <style>.hero{background:url(icon-192.png) left 14px center/88px no-repeat,linear-gradient(135deg,#0f6e58,#0a3b31)}</style>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body>
