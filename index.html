@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مبایعه‌نامه‌ساز</title>
+<title>املاک دهکده</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0c0f0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="ابزار نوشتن پیش‌نویس مبایعه‌نامه و قولنامه برای ملک. با پر کردن فرم، متن قرارداد همزمان ساخته می‌شود و می‌توان آن را کپی کرد یا در اندازهٔ A4 و A3 به صورت PDF و Word دانلود کرد.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f4f5f8;--card:#fff;--ink:#111827;--mute:#6b7280;--line:#e5e7eb;--field:#f6f7f9;--seal:#007aff;--on:#fff}
 html.dark{color-scheme:dark;--bg:#0b0c0f;--card:#17181d;--ink:#f3f4f6;--mute:#9ca3af;--line:#2b2d35;--field:#22242b}
@@ -87,8 +93,7 @@ nav{margin-bottom:6px}main{padding:10px 8px 20px}fieldset{padding:10px;gap:8px;m
 label:has(input[placeholder^="خیابان"]){grid-column:1/-1}
 .day{padding:6px 0!important;margin:0!important;background:var(--field)!important;color:var(--ink)!important}
 .day.hol{color:#e0342b!important}.day.now{outline:2px solid var(--seal)}
-#thumbs{display:flex;flex-wrap:wrap;gap:6px}#thumbs button{width:72px;padding:2px;margin:0}#thumbs img{width:100%;display:block}
-#tools{justify-content:flex-end;direction:rtl}
+#thumbs{display:flex;flex-wrap:wrap;gap:6px}#thumbs button{width:72px;padding:2px;margin:0}#tools{justify-content:flex-end;direction:rtl}
 .pager{margin:0}
 .pager button{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;margin:0;padding:0;border-radius:50%;font-size:0;z-index:5;box-shadow:0 6px 20px #0003}
 .pager button::before{font-size:26px;line-height:1}
@@ -141,6 +146,8 @@ label.ph small{font-size:.75rem}
 <label>اسکن مدارک و چک‌ها<input type="file" id="scan" accept="image/*" multiple></label><div id="thumbs"></div><button type="button" id="scanpdf">PDF مدارک</button>
 <button type="button" id="shut">بستن</button>
 <p id="msg" aria-live="polite"></p></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 <script>
 let TPL=`مبایعه‌نامه
 
@@ -451,14 +458,20 @@ const ai=window.claude&&await window.claude.use('sample');
 if(!ai||!(await ai.limits()).images)return;
 const pick=Object.assign(document.createElement('input'),{type:'file',accept:'image/*'});let target;
 const add=()=>['s','b'].forEach(t=>document.querySelectorAll(`.party.${t} > fieldset`).forEach((fs,i)=>{if(fs.querySelector('.ocr'))return;
-const b=Object.assign(document.createElement('button'),{type:'button',className:'ocr',textContent:'📷 خواندن از کارت ملی'}),note=document.createElement('small');note.style.gridColumn=b.style.gridColumn='1/-1';
+const b=Object.assign(document.createElement('button'),{type:'button',className:'ocr',innerHTML:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 8h10v8H7zM9.5 11h1M13 11h2M9.5 14h5.5"/></svg><span>اسکن کارت ملی</span>'}),note=document.createElement('small');note.style.gridColumn=b.style.gridColumn='1/-1';
 b.onclick=()=>{target={t,i,note};pick.value='';pick.click()};fs.querySelector('legend').after(b,note)}));
 pick.onchange=async()=>{const f=pick.files[0];if(!f)return;const {t,i,note}=target,say=m=>note.textContent=m;say('در حال خواندن کارت…');
-try{const r=await ai.json('This is a photo of an Iranian national ID card. Read only what is clearly visible. Reply with JSON only: {"name":"first and last name in Persian","father":"","nid":"10 digits","birth":"Jalali yyyy/mm/dd"}. Use "" for anything unreadable. Never guess.',{images:[f]});
+try{const r=await ai.json('This is a photo of an Iranian national ID card. Read only what is clearly visible. Reply with JSON only: {"name":"first and last name in Persian","father":"","nid":"10 digits","birth":"Jalali yyyy/mm/dd"}. Use "" for anything unreadable. Never guess. The nid is the national number printed beside the label شماره ملی, near the top of the card, usually in Persian digits, sometimes with dashes or spaces. Look at it carefully and return all 10 digits as a string, keeping leading zeros.',{images:[f],modelTier:'complex',cache:false});
+let id=digits(String(r.nid||''));
+if(id.length!==10){say('در حال بزرگ‌نمایی شماره ملی…');const im=await createImageBitmap(f),c=document.createElement('canvas'),k=2000/im.width;c.width=2000;c.height=Math.round(im.height*.6*k);const g=c.getContext('2d');g.filter='grayscale(1) contrast(1.5)';g.drawImage(im,0,0,im.width,im.height*.6,0,0,c.width,c.height);
+const z=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.92));
+const q=await ai.json('Transcribe the 10-digit number printed next to the label شماره ملی in this card image. The user is filling their own sales contract. Digits are usually Persian. Reply with JSON only: {"nid":"..."}; use "" if unreadable.',{images:[z],modelTier:'complex',cache:false});id=digits(String(q.nid||''))}
+r.nid=id.length===10?id:'';
+const valid=id.length===10&&(c=>c<2?+id[9]===c:+id[9]===11-c)([...id.slice(0,9)].reduce((a,x,k)=>a+x*(10-k),0)%11);
 const who=PT[t][1],ls=labels(t);let n=0;
 [['name','نام '],['father','نام پدر '],['nid','کد ملی '],['birth','تولد ']].forEach(([k,l])=>{const j=ls.indexOf(l+who),v=toFa(String(r[k]||'').trim());if(j<0||!v)return;d[i?`x${t}${i}_${j}`:'h'+(base(t)+j)]=v;n++});
 if(!n){say('چیزی خوانده نشد؛ عکس واضح‌تری بگیرید.');return}
-save();build();const fs=document.querySelectorAll(`.party.${t} > fieldset`)[i];add();fs.querySelector('small').textContent='پر شد؛ حتماً با خود کارت مقایسه کنید.'}
+save();build();const fs=document.querySelectorAll(`.party.${t} > fieldset`)[i];add();fs.querySelector('small').textContent=!r.nid?'کد ملی خوانده نشد؛ از نزدیک و بدون بازتاب نور دوباره عکس بگیرید یا دستی وارد کنید.':!valid?'⚠️ کد ملیِ خوانده‌شده معتبر نیست؛ آن را با کارت مقایسه و اصلاح کنید.':'پر شد؛ حتماً با خود کارت مقایسه کنید.'}
 catch(e){say('خواندن کارت انجام نشد؛ دوباره امتحان کنید یا دستی وارد کنید.')}};
 new MutationObserver(add).observe($('fields'),{childList:true});add()})();
 function tidy(){document.querySelectorAll('#f label').forEach(l=>{const i=l.querySelector('input:not([type=file]),textarea');if(!i)return;const t=l.firstChild.textContent.trim();if(!t)return;
@@ -507,7 +520,7 @@ return docx.Packer.toBlob(new docx.Document({sections:[{properties:{page:{size:{
 $('fab').onclick=()=>{$('msg').textContent='';$('sheet').showModal()};
 $('shut').onclick=()=>$('sheet').close();
 (async()=>{
-const dl=window.claude&&await window.claude.use('downloads');
+const dl=(window.claude&&await window.claude.use('downloads'))||{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
 const out=async(ext,note)=>{
 if(!dl){$('msg').textContent='دانلود در این نما در دسترس نیست.';return}
 const size=$('size').value;$('msg').textContent='در حال ساخت فایل…';
@@ -519,17 +532,6 @@ $('scanpdf').onclick=()=>{if(!scans.length){$('msg').textContent='اول عکس 
 $('blank').onclick=()=>give('mobayenameh-kham.docx',()=>docx.Packer.toBlob(new docx.Document({sections:[{children:TPL.replace(/\[.+?\]/g,'…………').replace('{fee}','…………').split('\n').map(t=>new docx.Paragraph({bidirectional:true,children:[new docx.TextRun({text:t,rightToLeft:true,font:'Tahoma',size:20})]}))}]})));
 $('print').onclick=()=>out('pdf','PDF را باز کنید و از همان‌جا چاپ بگیرید.');
 })();
-</script>
-<div id="pr"></div>
-<style>#pr{display:none}@media print{body>*:not(main):not(#pr),#f{display:none!important}main{display:block;padding:0}#paper{display:block!important;position:static;max-height:none;box-shadow:none}body.scan main{display:none}body.scan #pr{display:block}#pr img{display:block;margin:0 auto 6mm;max-width:100%;max-height:85mm;break-inside:avoid}}</style>
-<script>
-const word=(name,el)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff<html dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma;font-size:10pt">'+el.innerHTML+'</body></html>'],{type:'application/msword'}));a.download=name;a.click()};
-const printIt=scan=>{$('sheet').close();document.body.classList.toggle('scan',scan);const st=$('pgsize')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'pgsize'}));st.textContent=`@page{size:${$('size').value};margin:7mm}`;window.print()};
-const pre=t=>{const e=document.createElement('div'),x=e.appendChild(document.createElement('div'));x.style.whiteSpace='pre-wrap';x.textContent=t;return e};
-$('print').onclick=()=>printIt(false);
-$('save').onclick=()=>$('ftype').value==='pdf'?printIt(false):word('mobayenameh.doc',pre([...head().right,...head().left,'بسم‌الله الرحمن الرحیم','مبایعه‌نامه',head().name,'',$('out').textContent,'',...sigs().map(([t,n])=>[t,...n].join('\n'))].join('\n')));
-$('blank').onclick=()=>word('mobayenameh-kham.doc',pre(TPL.replace(/\[.+?\]/g,'…………').replace('{fee}','…………')));
-$('scanpdf').onclick=()=>{if(!scans.length){$('msg').textContent='اول عکس مدارک را انتخاب کنید.';return}$('pr').replaceChildren(...scans.map(c=>Object.assign(new Image(),{src:c.toDataURL('image/jpeg',.9)})));setTimeout(()=>printIt(true),300)};
 </script>
 <!--app-->
 <style>
@@ -675,5 +677,7 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(document.activeEleme
 const bounds=()=>$('fields').querySelectorAll('fieldset').forEach(f=>f.classList.toggle('bounds',f.querySelector('legend').textContent.startsWith('حدود')));
 new MutationObserver(bounds).observe($('fields'),{childList:true});bounds();apply()})();
 </script>
+<style>.hero{background:url(icon-192.png) left 14px center/88px no-repeat,linear-gradient(135deg,#0f6e58,#0a3b31)}</style>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body>
 </html>
